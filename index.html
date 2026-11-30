@@ -1,0 +1,534 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<div id="startup" aria-label="Загрузка сайта"><div class="startup-inner"><div class="startup-logo">WERSTAK TEAM</div><div class="startup-welcome">Добро пожаловать</div><div class="startup-bar"></div></div></div>
+<title>WERSTAK TEAM</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: one dark stage. Fixed spark canvas behind everything, giant chrome title over a spinning tyre,
+   ticker bands between sections, tilting nick cards, "coming soon" frames for video and merch. */
+:root {
+  --black: #09070a;
+  --coal: #151115;
+  --steel: #c9ced6;
+  --chrome-hi: #ffffff;
+  --chrome-lo: #6d727b;
+  --red: #e5121f;
+  --red-deep: #7c0710;
+  --font-display: "Unbounded", "Arial Black", Impact, sans-serif;
+  --font-body: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --chrome: linear-gradient(180deg, #ffffff 0%, #d9dde3 30%, #858b95 49%, #1a1b1f 52%, #aeb4bd 68%, #ffffff 100%);
+  --chrome-red: linear-gradient(180deg, #ffd9d6 0%, #ff4a4a 28%, #b3000d 49%, #3a0004 52%, #d3121e 70%, #ff8d86 100%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--black);
+  color: var(--steel);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 60; background: var(--black);
+}
+#sparks { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+main, header, footer { position: relative; z-index: 1; }
+.wrap {
+  width: 100%; max-width: 1180px; margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+/* nav */
+.nav {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
+  background: linear-gradient(180deg, rgba(9,7,10,.92), rgba(9,7,10,.6));
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
+.brand { font-family: var(--font-display); font-weight: 900; font-size: 15px; letter-spacing: .04em; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.brand i { width: 14px; height: 14px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 3px rgba(229,18,31,.25), 0 0 18px var(--red); animation: pulse 1.6s ease-in-out infinite; }
+.nav ul { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
+.nav ul a { text-decoration: none; font-size: 14px; text-transform: uppercase; letter-spacing: .12em; position: relative; padding: 4px 0; }
+.nav ul a::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+.nav ul a:hover::after { transform: scaleX(1); }
+@media (max-width: 640px) { .nav ul { display: none; } }
+
+/* buttons */
+.btn {
+  --h: 54px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: var(--h); padding: 0 30px; border: 0; cursor: pointer;
+  font-family: var(--font-display); font-weight: 800; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
+  color: #fff; background: linear-gradient(180deg, #ff3b3b, var(--red) 45%, var(--red-deep));
+  clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  position: relative; overflow: hidden; transition: transform .2s, filter .2s;
+}
+.btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%); transform: translateX(-120%); animation: sweep 3.2s ease-in-out infinite; }
+.btn:hover { transform: translateY(-3px) scale(1.03); filter: brightness(1.15); }
+.btn.ghost { background: transparent; color: var(--steel); box-shadow: inset 0 0 0 2px rgba(255,255,255,.35); clip-path: none; }
+.btn.ghost::after { display: none; }
+.btn.ghost:hover { box-shadow: inset 0 0 0 2px var(--red); color: #fff; }
+
+/* hero */
+.hero { position: relative; overflow: hidden; padding-block: clamp(56px, 12vw, 120px) clamp(48px, 8vw, 90px); text-align: center; }
+.tyre {
+  position: absolute; left: 50%; top: 50%; width: min(130vw, 880px); aspect-ratio: 1; max-width: none;
+  translate: -50% -50%; opacity: .5; animation: spin 18s linear infinite; z-index: 0;
+}
+.glow { position: absolute; inset: 0; background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 40%), rgba(229,18,31,.26), transparent 60%); z-index: 0; transition: background .1s; }
+.hero .wrap { position: relative; z-index: 2; }
+.tag {
+  display: inline-flex; gap: 10px; align-items: center; padding: 7px 16px; margin-bottom: 26px;
+  font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--steel);
+  border: 1px solid rgba(255,255,255,.22); background: rgba(9,7,10,.5);
+  animation: rise .8s .1s both;
+}
+.tag b { color: var(--red); font-weight: 700; }
+h1 { margin: 0; line-height: .9; font-family: var(--font-display); font-weight: 900; text-transform: uppercase; }
+.line { display: block; white-space: nowrap; }
+.line.one { font-size: clamp(36px, 12.6vw, 150px); }
+.line.two { font-size: clamp(54px, 19vw, 230px); margin-top: .02em; }
+.ltr {
+  display: inline-block; color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-image: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.95) 50%, transparent 62%), var(--chrome);
+  background-size: 300% 100%, 100% 100%; background-repeat: no-repeat;
+  filter: drop-shadow(0 4px 0 rgba(0,0,0,.55));
+  animation: letter .9s calc(var(--i) * 70ms + .2s) cubic-bezier(.2,1.2,.3,1) both, shine 4.6s calc(var(--i) * 140ms + 1.4s) ease-in-out infinite;
+}
+.two .ltr { background-image: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.9) 50%, transparent 62%), var(--chrome-red); filter: drop-shadow(0 0 22px rgba(229,18,31,.45)) drop-shadow(0 4px 0 rgba(0,0,0,.6)); }
+.lead { max-width: 560px; margin: 28px auto 34px; font-size: clamp(16px, 2.4vw, 20px); color: #aeb4bd; animation: rise .8s 1s both; }
+.cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; animation: rise .8s 1.2s both; }
+
+/* ticker */
+.ticker { overflow: hidden; border-block: 1px solid rgba(255,255,255,.1); background: rgba(21,17,21,.85); transform: rotate(-1.2deg); margin-block: 10px; }
+.ticker.alt { transform: rotate(1.2deg); background: var(--red); border-color: transparent; }
+.track { display: flex; width: max-content; animation: marquee 26s linear infinite; }
+.ticker.alt .track { animation-direction: reverse; animation-duration: 32s; }
+.track span { font-family: var(--font-display); font-weight: 900; font-size: clamp(22px, 4vw, 40px); text-transform: uppercase; padding: 14px 28px; white-space: nowrap; -webkit-text-stroke: 1.5px var(--steel); color: transparent; display: inline-flex; align-items: center; gap: 56px; }
+.track span::after { content: "✦"; -webkit-text-stroke: 0; color: var(--red); }
+.ticker.alt .track span { -webkit-text-stroke: 0; color: #fff; }
+.ticker.alt .track span::after { color: #09070a; }
+
+/* sections */
+section { padding-block: clamp(64px, 10vw, 120px); scroll-margin-top: 70px; }
+.eyebrow { font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--red); font-weight: 700; margin: 0 0 12px; }
+h2 { font-family: var(--font-display); font-weight: 900; text-transform: uppercase; font-size: clamp(30px, 6vw, 64px); line-height: 1; margin: 0 0 clamp(28px, 5vw, 56px); text-wrap: balance;
+  background: var(--chrome); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.rv { transform: translateY(46px) scale(.97); transition: transform .8s cubic-bezier(.2,.9,.2,1); transition-delay: calc(var(--d, 0) * 80ms); }
+.rv.in { transform: none; }
+
+/* team */
+.crew { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; perspective: 900px; }
+@media (max-width: 900px) { .crew { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 380px) { .crew { grid-template-columns: minmax(0, 1fr); } }
+.rider {
+  --bike: var(--steel);
+  position: relative; overflow: hidden; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+  background: linear-gradient(160deg, #1d171d, #0d0a0e 70%); border: 1px solid rgba(255,255,255,.12);
+  transition: border-color .3s, box-shadow .3s, scale .15s;
+}
+.rider.rv { transition: transform .8s cubic-bezier(.2,.9,.2,1), border-color .3s, box-shadow .3s, scale .15s; transition-delay: calc(var(--d, 0) * 80ms), 0s, 0s, 0s; }
+.rider.pressed { scale: .96; }
+.rider:hover, .rider.on { border-color: var(--red); box-shadow: 0 0 0 1px var(--red), 0 18px 50px rgba(229,18,31,.28); }
+.rider::before { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: radial-gradient(260px circle at var(--gx, 50%) var(--gy, 0%), rgba(255,255,255,.14), transparent 60%); opacity: 0; transition: opacity .3s; }
+.rider:hover::before { opacity: 1; }
+.tilt { transform-style: preserve-3d; transition: transform .15s ease-out; }
+.shot { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #0d0a0e; border-bottom: 1px solid rgba(255,255,255,.1); }
+.shot::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 55%, rgba(9,7,10,.7)); }
+.shot img { display: block; width: 100%; height: 100%; object-fit: cover; transform-origin: 18% 88%; transition: transform .5s cubic-bezier(.2,.9,.2,1); }
+.rider:hover .shot img { transform: scale(1.07); }
+.ph { position: absolute; inset: 0; display: grid; place-items: center; color: var(--bike);
+  background: radial-gradient(circle at 50% 45%, rgba(255,255,255,.09), transparent 65%), repeating-linear-gradient(135deg, rgba(255,255,255,.035) 0 6px, transparent 6px 12px); }
+.ph svg { width: 76%; height: auto; overflow: visible; transform-origin: 18% 88%; filter: drop-shadow(0 0 10px currentColor); transition: transform .5s cubic-bezier(.2,.9,.2,1); }
+.rider:hover .ph svg { transform: scale(1.06); }
+.ph small { position: absolute; left: 12px; top: 10px; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: #6d727b; }
+.info { position: relative; z-index: 2; padding: 16px 18px 18px; }
+.bar { display: block; height: 3px; width: 28px; background: var(--red); margin-bottom: 12px; transition: width .4s; }
+.rider:hover .bar, .rider.on .bar { width: 72px; }
+.nick { display: block; font-family: var(--font-display); font-weight: 800; font-size: clamp(16px, 2.2vw, 22px); line-height: 1.15; overflow-wrap: anywhere; }
+.model { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 13px; line-height: 1.35; color: #aeb4bd; }
+.model i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--bike); box-shadow: 0 0 8px var(--bike); }
+/* click effects */
+.rev .shot img, .rev .ph svg { animation: wheelie .95s cubic-bezier(.3,.7,.3,1); }
+.on .shot img, .on .ph svg { animation: idle .16s linear infinite; }
+.on.rev .shot img, .on.rev .ph svg { animation: wheelie .95s cubic-bezier(.3,.7,.3,1), idle .16s linear .95s infinite; }
+.rip { position: absolute; z-index: 4; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(229,18,31,.8), transparent 70%); animation: ripple .7s ease-out forwards; }
+.sp { position: absolute; z-index: 4; width: 5px; height: 5px; margin: -2px 0 0 -2px; border-radius: 50%; pointer-events: none;
+  background: #ffc1a8; box-shadow: 0 0 8px var(--red); animation: fly .7s ease-out forwards; }
+.brr { position: absolute; z-index: 5; pointer-events: none; font-family: var(--font-display); font-weight: 900; font-size: 20px; color: #fff; white-space: nowrap;
+  text-shadow: 0 0 12px var(--red), 2px 2px 0 var(--red-deep); animation: brr .95s ease-out forwards; }
+
+/* soon frames */
+.reel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 800px) { .reel { grid-template-columns: minmax(0, 1fr); } }
+.frame { position: relative; aspect-ratio: 16 / 9; max-width: 100%; overflow: hidden; background: #0d0a0e; border: 1px solid rgba(255,255,255,.12); display: grid; place-items: center; }
+.frame::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 1px, transparent 1px 4px); animation: scan 3s linear infinite; }
+.frame::after { content: ""; position: absolute; left: 0; right: 0; height: 40%; background: linear-gradient(180deg, transparent, rgba(229,18,31,.28), transparent); animation: scanbar 3.4s ease-in-out infinite; animation-delay: calc(var(--d, 0) * 500ms); }
+.frame .play { position: relative; z-index: 1; width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--steel); display: grid; place-items: center; }
+.frame .play::after { content: ""; border-left: 18px solid var(--steel); border-block: 11px solid transparent; margin-left: 5px; }
+.frame small { position: absolute; z-index: 1; left: 14px; bottom: 10px; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--red); font-weight: 700; }
+.frame .rec { position: absolute; z-index: 1; right: 14px; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: var(--red); animation: pulse 1.2s infinite; }
+
+/* merch */
+.merch { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
+@media (max-width: 800px) { .merch { grid-template-columns: minmax(0, 1fr); } }
+.soon { font-family: var(--font-display); font-weight: 900; font-size: clamp(48px, 11vw, 120px); line-height: .95; text-transform: uppercase; margin: 0 0 20px;
+  background: var(--chrome-red); -webkit-background-clip: text; background-clip: text; color: transparent; animation: flick 5s steps(1) infinite; }
+.merch p { max-width: 440px; color: #aeb4bd; margin: 0 0 28px; }
+.tee { width: 100%; max-width: 420px; justify-self: center; overflow: visible; animation: float 5s ease-in-out infinite; }
+.tee path { fill: rgba(229,18,31,.06); stroke: var(--steel); stroke-width: 1.6; stroke-linejoin: round; stroke-dasharray: 8 6; animation: dash 18s linear infinite; }
+.tee .logo { fill: none; stroke: var(--red); stroke-width: 1.4; stroke-dasharray: none; animation: pulse 2s infinite; }
+
+/* join */
+.join { text-align: center; }
+.join .box { padding: clamp(36px, 7vw, 80px) clamp(18px, 5vw, 60px); border: 1px solid rgba(255,255,255,.14); background: radial-gradient(600px circle at 50% 0%, rgba(229,18,31,.2), transparent 70%), rgba(21,17,21,.8); position: relative; overflow: hidden; }
+.join h2 { margin-bottom: 20px; }
+.join p { max-width: 520px; margin: 0 auto 30px; color: #aeb4bd; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 0 auto 34px; max-width: 640px; padding: 0; list-style: none; }
+.chips li { padding: 6px 14px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; border: 1px solid rgba(255,255,255,.22); }
+.pulse-btn { position: relative; display: inline-block; }
+.pulse-btn::before, .pulse-btn::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--red); animation: ring 2.4s ease-out infinite; pointer-events: none; }
+.pulse-btn::after { animation-delay: 1.2s; }
+
+footer { padding-block: 36px 48px; border-top: 1px solid rgba(255,255,255,.1); text-align: center; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: #6d727b; }
+
+/* keyframes */
+@keyframes spin { to { rotate: 360deg; } }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes letter { from { opacity: 0; transform: translateY(70%) skewY(12deg) scale(.85); } to { opacity: 1; transform: none; } }
+@keyframes shine { 0%, 55% { background-position: 130% 0, 0 0; } 100% { background-position: -30% 0, 0 0; } }
+@keyframes sweep { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes pulse { 50% { opacity: .35; } }
+@keyframes ring { from { transform: scale(1); opacity: .9; } to { transform: scale(1.35, 1.8); opacity: 0; } }
+@keyframes scan { to { background-position: 0 40px; } }
+@keyframes scanbar { 0% { top: -40%; } 100% { top: 100%; } }
+@keyframes float { 50% { transform: translateY(-14px) rotate(-1.5deg); } }
+@keyframes dash { to { stroke-dashoffset: -280; } }
+@keyframes wheelie { 0% { transform: none; } 28% { transform: rotate(-10deg) scale(1.12) translateX(5%); } 60% { transform: rotate(-10deg) scale(1.12) translateX(9%); } 100% { transform: none; } }
+@keyframes idle { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(1px, -1px); } 50% { transform: translate(-1px, 1px); } 75% { transform: translate(1px, 1px); } }
+@keyframes ripple { to { transform: scale(16); opacity: 0; } }
+@keyframes fly { to { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+@keyframes brr { 0% { transform: translate(-50%, 0) scale(.4) rotate(-6deg); opacity: 0; } 20% { transform: translate(-50%, -10px) scale(1.15) rotate(-6deg); opacity: 1; } 100% { transform: translate(-50%, -54px) scale(1) rotate(-6deg); opacity: 0; } }
+@keyframes flick { 0%, 91%, 95%, 100% { opacity: 1; } 92%, 94% { opacity: .55; } 93% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .rv { transform: none; }
+}
+
+/* startup screen and WERSTAK AI */
+#startup{position:fixed;inset:0;z-index:9999;background:#09070a;display:flex;align-items:center;justify-content:center;text-align:center;transition:opacity .7s,visibility .7s;}
+#startup.hide{opacity:0;visibility:hidden;pointer-events:none}.startup-inner{animation:startupIn 1s cubic-bezier(.2,.8,.2,1) both}.startup-logo{font-family:var(--font-display);font-size:clamp(28px,8vw,60px);font-weight:900;color:#fff;text-shadow:0 0 24px rgba(229,18,31,.7);letter-spacing:.04em}.startup-welcome{color:var(--steel);letter-spacing:.2em;text-transform:uppercase;margin-top:12px;animation:rise .8s .5s both}.startup-bar{height:3px;width:180px;background:#282128;margin:24px auto 0;overflow:hidden}.startup-bar:after{content:'';display:block;height:100%;width:40%;background:var(--red);animation:loadbar 1.5s ease forwards}
+@keyframes startupIn{from{transform:translateY(-35px);opacity:0}to{transform:none;opacity:1}}@keyframes loadbar{to{width:100%}}
+.ai-box{border:1px solid rgba(255,255,255,.13);background:linear-gradient(160deg,#1d171d,#0d0a0e);padding:clamp(14px,3vw,26px);max-width:820px}.ai-sub{color:#aeb4bd}.ai-log{display:flex;flex-direction:column;gap:12px;max-height:340px;overflow:auto;margin:18px 0;padding:4px}.ai-msg{padding:13px 15px;border-radius:12px;max-width:90%;white-space:pre-wrap}.ai-msg.bot{align-self:flex-start;background:#211a21;border:1px solid #403440}.ai-msg.user{align-self:flex-end;background:#7c0710;color:white}.ai-input{display:flex;gap:10px}.ai-input input{min-width:0;flex:1;background:#09070a;border:1px solid #504650;color:white;padding:13px;border-radius:8px;font:inherit}.ai-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.ai-chips button{border:1px solid #54444d;background:#171115;color:#c9ced6;padding:8px 12px;border-radius:20px;cursor:pointer}.social-links{display:flex;flex-wrap:wrap;gap:12px}.social-links a{border:1px solid #443640;background:#171115;padding:16px;border-radius:10px;text-decoration:none}.social-links a:hover{border-color:var(--red)}
+@media(max-width:600px){.ai-input{flex-direction:column}.ai-input .btn{width:100%}}
+
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="dirt" viewBox="0 0 200 140">
+    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="42" cy="98" r="24" stroke-width="5"/><circle cx="42" cy="98" r="31" stroke-width="7" stroke-dasharray="3 4" opacity=".8"/>
+      <circle cx="158" cy="98" r="24" stroke-width="5"/><circle cx="158" cy="98" r="31" stroke-width="7" stroke-dasharray="3 4" opacity=".8"/>
+      <path d="M42 98 L98 90" stroke-width="6"/>
+      <path d="M158 98 L134 40" stroke-width="6"/>
+      <path d="M126 36 L148 27" stroke-width="5"/>
+      <path d="M138 74 Q158 60 178 74" stroke-width="7"/>
+      <path d="M128 56 L104 74" stroke-width="6"/>
+      <path d="M90 92 Q62 90 40 68" stroke-width="6"/>
+      <path d="M50 44 L104 40" stroke-width="8"/>
+    </g>
+    <path d="M72 50 L104 44 L126 46 L130 58 L112 68 L84 70 L74 62 Z" fill="currentColor" opacity=".9"/>
+    <path d="M26 38 L54 46 L58 58 L38 52 Z" fill="currentColor"/>
+    <path d="M134 40 L150 31 L154 52 L140 56 Z" fill="currentColor" opacity=".85"/>
+    <rect x="84" y="70" width="34" height="26" rx="6" fill="currentColor" opacity=".55"/>
+  </symbol>
+</defs></svg>
+
+<canvas id="sparks" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><i></i>WERSTAK TEAM</a>
+    <ul>
+      <li><a href="#team">О команде</a></li>
+      <li><a href="#media">Видео</a></li>
+      <li><a href="#merch">Мерч</a></li>
+      <li><a href="#werstak-ai">WERSTAK AI</a></li>
+    </ul>
+    <a class="btn tg" href="https://t.me/" style="--h:40px;padding:0 20px;font-size:12px">Вступить</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero" id="hero">
+    <svg class="tyre" viewBox="0 0 400 400" aria-hidden="true">
+      <circle cx="200" cy="200" r="186" fill="none" stroke="#1b161b" stroke-width="28"/>
+      <circle cx="200" cy="200" r="186" fill="none" stroke="#c9ced6" stroke-opacity=".5" stroke-width="28" stroke-dasharray="9 11"/>
+      <circle cx="200" cy="200" r="168" fill="none" stroke="#e5121f" stroke-width="3"/>
+      <circle cx="200" cy="200" r="120" fill="none" stroke="#c9ced6" stroke-opacity=".6" stroke-width="2"/>
+      <g stroke="#c9ced6" stroke-opacity=".45" stroke-width="1.5">
+        <line x1="200" y1="80" x2="200" y2="320"/><line x1="80" y1="200" x2="320" y2="200"/>
+        <line x1="115" y1="115" x2="285" y2="285"/><line x1="285" y1="115" x2="115" y2="285"/>
+        <line x1="140" y1="86" x2="260" y2="314"/><line x1="260" y1="86" x2="140" y2="314"/>
+        <line x1="86" y1="140" x2="314" y2="260"/><line x1="314" y1="140" x2="86" y2="260"/>
+      </g>
+      <circle cx="200" cy="200" r="22" fill="#09070a" stroke="#e5121f" stroke-width="3"/>
+    </svg>
+    <div class="glow"></div>
+    <div class="wrap">
+      <div class="tag"><b>стант</b> · эндуро · питбайки</div>
+      <h1 aria-label="WERSTAK TEAM">
+        <span class="line one" aria-hidden="true"><span class="ltr" style="--i:0">W</span><span class="ltr" style="--i:1">E</span><span class="ltr" style="--i:2">R</span><span class="ltr" style="--i:3">S</span><span class="ltr" style="--i:4">T</span><span class="ltr" style="--i:5">A</span><span class="ltr" style="--i:6">K</span></span>
+        <span class="line two" aria-hidden="true"><span class="ltr" style="--i:7">T</span><span class="ltr" style="--i:8">E</span><span class="ltr" style="--i:9">A</span><span class="ltr" style="--i:10">M</span></span>
+      </h1>
+      <p class="lead">WERSTAK TEAM — сообщество любителей мототехники. Хочешь к нам? Жми «Вступить».</p>
+      <div class="cta-row">
+        <a class="btn tg" href="https://t.me/">Вступить</a>
+        <a class="btn ghost" href="#team">Кто в команде</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true"><div class="track">
+    <span>Стант</span><span>Эндуро</span><span>Питбайки</span><span>Wheelie</span><span>Стант</span><span>Эндуро</span><span>Питбайки</span><span>Wheelie</span>
+    <span>Стант</span><span>Эндуро</span><span>Питбайки</span><span>Wheelie</span><span>Стант</span><span>Эндуро</span><span>Питбайки</span><span>Wheelie</span>
+  </div></div>
+
+  <section id="team">
+    <div class="wrap">
+      <p class="eyebrow rv">Состав и техника</p>
+      <h2 class="rv">О команде</h2>
+      <div class="crew">
+        <article class="rider rv" style="--d:0;--bike:#2fd14a" role="button" tabindex="0" aria-label="Skipper, Racer MX125E · зелёный">
+          <div class="tilt"><div class="shot"><div class="ph"><small>Фото скоро</small><svg viewBox="0 0 200 140" aria-hidden="true"><use href="#dirt"/></svg></div></div>
+            <div class="info"><span class="bar"></span><span class="nick">Skipper</span><span class="model"><i></i>Racer MX125E · зелёный</span></div>
+          </div>
+        </article>
+        <article class="rider rv" style="--d:1" role="button" tabindex="0" aria-label="Kpnrider, Синий эндуро">
+          <div class="tilt"><div class="shot"><div class="ph"><small>Фото техники убраны</small><svg viewBox="0 0 200 140" aria-hidden="true"><use href="#dirt"/></svg></div></div>
+            <div class="info"><span class="bar"></span><span class="nick">Kpnrider</span><span class="model">Синий эндуро</span></div>
+          </div>
+        </article>
+        <article class="rider rv" style="--d:2" role="button" tabindex="0" aria-label="🎰🎰🎰, Progasi Super Max 300">
+          <div class="tilt"><div class="shot"><div class="ph"><small>Фото скоро</small><svg viewBox="0 0 200 140" aria-hidden="true"><use href="#dirt"/></svg></div></div>
+            <div class="info"><span class="bar"></span><span class="nick">🎰🎰🎰</span><span class="model">Progasi Super Max 300</span></div>
+          </div>
+        </article>
+        <article class="rider rv" style="--d:3" role="button" tabindex="0" aria-label="Мищаня+, Белый питбайк">
+          <div class="tilt"><div class="shot"><div class="ph"><small>Фото техники убраны</small><svg viewBox="0 0 200 140" aria-hidden="true"><use href="#dirt"/></svg></div></div>
+            <div class="info"><span class="bar"></span><span class="nick">Мищаня+</span><span class="model">Белый питбайк</span></div>
+          </div>
+        </article>
+        <article class="rider rv" style="--d:4" role="button" tabindex="0" aria-label="Аркадий паровозов, Велик с мотором">
+          <div class="tilt"><div class="shot"><div class="ph"><small>Фото техники убраны</small><svg viewBox="0 0 200 140" aria-hidden="true"><use href="#dirt"/></svg></div></div>
+            <div class="info"><span class="bar"></span><span class="nick">Аркадий паровозов</span><span class="model">Велик с мотором</span></div>
+          </div>
+        </article>
+        <article class="rider rv" style="--d:5" role="button" tabindex="0" aria-label="Artem🧌, Kayo EVO нового поколения · 2026">
+          <div class="tilt"><div class="shot"><div class="ph"><small>Фото скоро</small><svg viewBox="0 0 200 140" aria-hidden="true"><use href="#dirt"/></svg></div></div>
+            <div class="info"><span class="bar"></span><span class="nick">Artem🧌</span><span class="model">Kayo EVO нового поколения · 2026</span></div>
+          </div>
+        </article>
+        <article class="rider rv" style="--d:6" role="button" tabindex="0" aria-label="cook old👹, Kayo EVO · 2024">
+          <div class="tilt"><div class="shot"><div class="ph"><small>Фото скоро</small><svg viewBox="0 0 200 140" aria-hidden="true"><use href="#dirt"/></svg></div></div>
+            <div class="info"><span class="bar"></span><span class="nick">cook old👹</span><span class="model">Kayo EVO · 2024</span></div>
+          </div>
+        </article>
+        <article class="rider rv" style="--d:7" role="button" tabindex="0" aria-label="Duyrhcikmen, JHL TGR S0004">
+          <div class="tilt"><div class="shot"><div class="ph"><small>Фото скоро</small><svg viewBox="0 0 200 140" aria-hidden="true"><use href="#dirt"/></svg></div></div>
+            <div class="info"><span class="bar"></span><span class="nick">Duyrhcikmen</span><span class="model">JHL TGR S0004</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker alt" aria-hidden="true"><div class="track">
+    <span>Werstak Team</span><span>Не тормози</span><span>Газ в пол</span><span>Werstak Team</span><span>Не тормози</span><span>Газ в пол</span>
+    <span>Werstak Team</span><span>Не тормози</span><span>Газ в пол</span><span>Werstak Team</span><span>Не тормози</span><span>Газ в пол</span>
+  </div></div>
+
+  <section id="media">
+    <div class="wrap">
+      <p class="eyebrow rv">Видео и фото</p>
+      <h2 class="rv">Трюки в кадре</h2>
+      <div class="reel">
+        <div class="frame rv" style="--d:0"><span class="rec"></span><span class="play"></span><small>Скоро</small></div>
+        <div class="frame rv" style="--d:1"><span class="rec"></span><span class="play"></span><small>Скоро</small></div>
+        <div class="frame rv" style="--d:2"><span class="rec"></span><span class="play"></span><small>Скоро</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="merch">
+    <div class="wrap merch">
+      <div>
+        <p class="eyebrow rv">Мерч</p>
+        <div class="soon rv">Скоро</div>
+        <p class="rv">Готовим вещи WERSTAK TEAM. Хочешь узнать о старте первым, напиши нам в Telegram.</p>
+        <a class="btn ghost tg rv" href="https://t.me/">Узнать первым</a>
+      </div>
+      <svg class="tee rv" viewBox="0 0 120 110" aria-hidden="true">
+        <path d="M32 10 L8 30 L22 44 L32 36 V100 H88 V36 L98 44 L112 30 L88 10 Q60 30 32 10 Z"/>
+        <path class="logo" d="M46 62 H74 M50 74 H70"/>
+      </svg>
+    </div>
+  </section>
+
+  
+<section id="werstak-ai"><div class="wrap"><p class="eyebrow rv">Помощник команды</p><h2 class="rv">WERSTAK AI</h2><div class="ai-box rv"><p class="ai-sub">Задай вопрос о WERSTAK TEAM — помощник подскажет, как связаться, вступить и где нас найти. Понимает разные формулировки.</p><div id="ai-log" class="ai-log" aria-live="polite"><div class="ai-msg bot">Привет! Я WERSTAK AI. Спроси, например: «Здравствуйте, как можно к вам вступить?» или «как вступить в команду».</div></div><div class="ai-input"><input id="ai-question" type="text" placeholder="Напиши свой вопрос…" aria-label="Вопрос помощнику"><button class="btn" id="ai-send" type="button">Отправить</button></div><div class="ai-chips"><button data-q="Как вступить в команду?">Как вступить?</button><button data-q="Какие требования для вступления?">Требования</button><button data-q="Где ваши соцсети?">Соцсети</button><button data-q="Как связаться?">Связь</button></div></div></div></section>
+<section id="social"><div class="wrap"><p class="eyebrow rv">Наши площадки</p><h2 class="rv">Связь и соцсети</h2><div class="social-links rv"><a href="https://t.me/Soniadayn" target="_blank" rel="noopener">Telegram · @Soniadayn</a><a href="#" aria-label="TikTok — ссылка добавится позже">TikTok · скоро</a><a href="#" aria-label="Другие соцсети добавятся позже">Другие сети · скоро</a></div></div></section>
+
+  <section id="join" class="join">
+    <div class="wrap">
+      <div class="box rv">
+        <p class="eyebrow">Набор открыт</p>
+        <h2>Хочешь в команду?</h2>
+        <p>Напиши нам в Telegram и расскажи о себе. Так мы быстрее познакомимся.</p>
+        <ul class="chips">
+          <li>Имя</li><li>Возраст</li><li>Город</li><li>Мотоцикл</li><li>Опыт и трюки</li>
+        </ul>
+        <span class="pulse-btn"><a class="btn tg" href="https://t.me/">Вступить</a></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">WERSTAK TEAM · стант · эндуро · питбайки · 2026</div></footer>
+
+<script>
+
+// Startup intro
+(function(){var screen=document.getElementById('startup');function hide(){screen.classList.add('hide');setTimeout(function(){screen.remove()},800)}setTimeout(hide,1900);screen.addEventListener('click',hide);})();
+// WERSTAK AI: local FAQ assistant (no external AI/API connection)
+(function(){var log=document.getElementById('ai-log'),input=document.getElementById('ai-question'),send=document.getElementById('ai-send');
+function add(text,kind){var d=document.createElement('div');d.className='ai-msg '+kind;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;}
+var answers=[
+{keys:['вступ','попасть','присоедин','прием','принима'],a:'Чтобы обсудить вступление в WERSTAK TEAM, напиши в Telegram @Soniadayn. Расскажи немного о себе, городе, интересе к мототехнике и опыте. Условия и участие обсуждаются лично.
+https://t.me/Soniadayn'},
+{keys:['требован','услов','возраст','сколько лет'],a:'Уточни условия участия у организатора — они могут зависеть от возраста, региона и опыта. Напиши @Soniadayn. Не забывай о безопасности, экипировке и правилах дорожного движения.'},
+{keys:['связ','контакт','телеграм','telegram','tg','напис'],a:'Основной контакт: @Soniadayn в Telegram. Ссылка: https://t.me/Soniadayn'},
+{keys:['соцсет','тикток','тик ток','tiktok','ссыл'],a:'Telegram: @Soniadayn — https://t.me/Soniadayn
+TikTok и другие площадки будут добавлены сюда позже.'},
+{keys:['мото','питбайк','эндуро','стант','техник'],a:'На сайте представлены участники и их техника. Фото убраны по просьбе. Если хочешь предложить идею для контента или задать вопрос о команде — пиши @Soniadayn.'},
+{keys:['мерч','одежд','куп'],a:'Мерч WERSTAK TEAM пока готовится. Следи за обновлениями сайта или напиши @Soniadayn.'},
+{keys:['видео','ролик','контент','фото'],a:'Раздел видео обновится позже. Следи за новостями команды и напиши @Soniadayn, если хочешь предложить контент.'},
+{keys:['привет','здрав','добрый','hello','хай'],a:'Привет! Я WERSTAK AI — помощник сайта. Могу подсказать, как связаться с командой, где соцсети и как уточнить условия вступления.'},
+{keys:['кто вы','команда','werstak'],a:'WERSTAK TEAM — мотосообщество. На сайте можно посмотреть состав, разделы и связаться с командой через Telegram @Soniadayn.'}
+];
+function norm(t){return t.toLowerCase().replace(/[^а-яёa-z0-9 ]/gi,' ').replace(/ё/g,'е').replace(/\s+/g,' ').trim()}
+function reply(q){var n=norm(q);var best=null,score=0;answers.forEach(function(item){var s=item.keys.reduce(function(v,k){return v+(n.indexOf(norm(k))>=0?1:0)},0);if(s>score){score=s;best=item}});if(best)return best.a;if(n.includes('как')&&n.includes('в'))return 'Если вопрос о вступлении, напиши @Soniadayn и расскажи о себе: https://t.me/Soniadayn';return 'Не уверен, что правильно понял. Напиши @Soniadayn напрямую: https://t.me/Soniadayn — там помогут уточнить.'}
+function submit(){var q=input.value.trim();if(!q)return;add(q,'user');input.value='';setTimeout(function(){add(reply(q),'bot')},220)}send.addEventListener('click',submit);input.addEventListener('keydown',function(e){if(e.key==='Enter')submit()});document.querySelectorAll('.ai-chips button').forEach(function(b){b.addEventListener('click',function(){input.value=b.getAttribute('data-q');submit()})});})();
+
+// Telegram: replace this one line with the real link, for example "https://t.me/username".
+var TG_LINK = "https://t.me/Soniadayn";
+document.querySelectorAll("a.tg").forEach(function (a) { a.href = TG_LINK; });
+
+var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// scroll reveal (transform only, text stays visible)
+(function () {
+  var els = document.querySelectorAll(".rv");
+  if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("in"); }); return; }
+  var io = new IntersectionObserver(function (list) {
+    list.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } });
+  }, { threshold: 0.12 });
+  els.forEach(function (e) { io.observe(e); });
+})();
+
+// hero glow follows pointer
+(function () {
+  var hero = document.getElementById("hero");
+  hero.addEventListener("pointermove", function (e) {
+    var r = hero.getBoundingClientRect();
+    hero.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    hero.style.setProperty("--my", (e.clientY - r.top) + "px");
+  });
+})();
+
+// rider cards: 3D tilt, click = rev, wheelie, sparks
+(function () {
+  var cards = document.querySelectorAll(".rider");
+  function burst(c, x, y) {
+    var r = document.createElement("span"); r.className = "rip"; r.style.left = x + "px"; r.style.top = y + "px"; c.appendChild(r);
+    setTimeout(function () { r.remove(); }, 800);
+    for (var i = 0; i < 14; i++) {
+      var s = document.createElement("span"), a = Math.random() * 6.283, d = 40 + Math.random() * 80;
+      s.className = "sp"; s.style.left = x + "px"; s.style.top = y + "px";
+      s.style.setProperty("--dx", Math.cos(a) * d + "px"); s.style.setProperty("--dy", Math.sin(a) * d - 20 + "px");
+      c.appendChild(s); setTimeout(function (n) { n.remove(); }.bind(null, s), 800);
+    }
+    var t = document.createElement("span"); t.className = "brr"; t.textContent = ["БРРРР!", "ГАЗ!", "БРАААП!"][Math.floor(Math.random() * 3)];
+    t.style.left = x + "px"; t.style.top = y + "px"; c.appendChild(t); setTimeout(function () { t.remove(); }, 1000);
+  }
+  function rev(c, x, y) {
+    if (reduce) { c.classList.toggle("on"); return; }
+    c.classList.remove("rev"); void c.offsetWidth; c.classList.add("rev");
+    c.classList.toggle("on");
+    burst(c, x, y);
+    clearTimeout(c._t); c._t = setTimeout(function () { c.classList.remove("rev"); }, 1000);
+  }
+  cards.forEach(function (c) {
+    var tilt = c.querySelector(".tilt");
+    c.addEventListener("pointermove", function (e) {
+      var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      if (!reduce) tilt.style.transform = "rotateY(" + ((x - .5) * 12) + "deg) rotateX(" + ((.5 - y) * 12) + "deg)";
+      c.style.setProperty("--gx", (x * 100) + "%"); c.style.setProperty("--gy", (y * 100) + "%");
+    });
+    c.addEventListener("pointerleave", function () { tilt.style.transform = ""; c.classList.remove("pressed"); });
+    c.addEventListener("pointerdown", function () { c.classList.add("pressed"); });
+    c.addEventListener("pointerup", function () { c.classList.remove("pressed"); });
+    c.addEventListener("click", function (e) {
+      var r = c.getBoundingClientRect();
+      rev(c, e.clientX ? e.clientX - r.left : r.width / 2, e.clientX ? e.clientY - r.top : r.height / 2);
+    });
+    c.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); var r = c.getBoundingClientRect(); rev(c, r.width / 2, r.height / 2); }
+    });
+  });
+})();
+
+// sparks flying off the back tyre
+(function () {
+  var cv = document.getElementById("sparks"), ctx = cv.getContext("2d"), W, H, dpr, parts = [];
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr;
+  }
+  function spawn() {
+    return { x: Math.random() * W, y: H + 10 * dpr, vx: (Math.random() - .3) * 1.6 * dpr, vy: -(1.2 + Math.random() * 3) * dpr,
+      r: (0.8 + Math.random() * 2) * dpr, life: 1, decay: .004 + Math.random() * .008, hot: Math.random() };
+  }
+  function frame() {
+    ctx.clearRect(0, 0, W, H);
+    if (parts.length < 70 && Math.random() < .6) parts.push(spawn());
+    for (var i = parts.length - 1; i >= 0; i--) {
+      var p = parts[i];
+      p.x += p.vx; p.y += p.vy; p.vy *= .995; p.vx += (Math.random() - .5) * .06 * dpr; p.life -= p.decay;
+      if (p.life <= 0) { parts.splice(i, 1); continue; }
+      ctx.beginPath();
+      ctx.fillStyle = p.hot > .75 ? "rgba(255,230,200," + p.life + ")" : "rgba(229,18,31," + p.life * .9 + ")";
+      ctx.shadowColor = "#e5121f"; ctx.shadowBlur = 10 * dpr;
+      ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fill();
+    }
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  size(); addEventListener("resize", size);
+  if (reduce) { for (var k = 0; k < 40; k++) { var q = spawn(); q.y = Math.random() * H; parts.push(q); } }
+  frame();
+})();
+</script>
+
+</body></html>
