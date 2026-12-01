@@ -1,0 +1,1085 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>WERSTAK TEAM</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Onest:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: intro loader, giant chrome title over a spinning tyre, ticker bands, tilting rider cards,
+   "soon" frames, social tiles, a walking mascot, settings popover, and a support chat at the bottom.
+   Every colour is a token, dark by default, light through data-site-theme. */
+:root {
+  --bg: #09070a;
+  --bg-2: #0d0a0e;
+  --card: linear-gradient(160deg, #1d171d, #0d0a0e 70%);
+  --panel: rgba(21, 17, 21, .9);
+  --nav-bg: rgba(9, 7, 10, .72);
+  --text: #f1f3f6;
+  --text-2: #c9ced6;
+  --muted: #aeb4bd;
+  --faint: #6d727b;
+  --line: rgba(255, 255, 255, .1);
+  --line-2: rgba(255, 255, 255, .18);
+  --line-3: rgba(255, 255, 255, .32);
+  --seg-bg: rgba(255, 255, 255, .06);
+  --bubble: #1d171d;
+  --input-bg: #0d0a0e;
+  --ticker-bg: rgba(21, 17, 21, .85);
+  --loader-bg: radial-gradient(700px circle at 50% 45%, #1c0a0d, #09070a 70%);
+  --red: #e5121f;
+  --red-deep: #7c0710;
+  --chrome: linear-gradient(180deg, #ffffff 0%, #d9dde3 30%, #858b95 49%, #1a1b1f 52%, #aeb4bd 68%, #ffffff 100%);
+  --chrome-red: linear-gradient(180deg, #ffd9d6 0%, #ff4a4a 28%, #b3000d 49%, #3a0004 52%, #d3121e 70%, #ff8d86 100%);
+  --ltr-shadow: drop-shadow(0 4px 0 rgba(0, 0, 0, .55));
+  --ltr-shadow-red: drop-shadow(0 0 22px rgba(229, 18, 31, .45)) drop-shadow(0 4px 0 rgba(0, 0, 0, .6));
+  --tyre-tread: #1b161b;
+  --tyre-mark: #c9ced6;
+  --glow: rgba(229, 18, 31, .26);
+  --shadow-lg: 0 24px 70px rgba(0, 0, 0, .55);
+  --font-display: "Unbounded", "Arial Black", Impact, sans-serif;
+  --font-body: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --r: 18px;
+  --t0: 2.7s;
+  color-scheme: dark;
+}
+:root[data-site-theme="light"] {
+  --bg: #f5f5f7;
+  --bg-2: #ffffff;
+  --card: linear-gradient(160deg, #ffffff, #f0f0f3 80%);
+  --panel: rgba(255, 255, 255, .88);
+  --nav-bg: rgba(245, 245, 247, .74);
+  --text: #1d1d1f;
+  --text-2: #2f3036;
+  --muted: #5d5e66;
+  --faint: #8c8d95;
+  --line: rgba(0, 0, 0, .1);
+  --line-2: rgba(0, 0, 0, .16);
+  --line-3: rgba(0, 0, 0, .32);
+  --seg-bg: rgba(0, 0, 0, .05);
+  --bubble: #ffffff;
+  --input-bg: #ffffff;
+  --ticker-bg: rgba(255, 255, 255, .85);
+  --loader-bg: radial-gradient(700px circle at 50% 45%, #ffe6e6, #f5f5f7 70%);
+  --chrome: linear-gradient(180deg, #5c616b 0%, #2c2f36 32%, #0e0f12 49%, #000000 52%, #3a3e46 70%, #6e747f 100%);
+  --chrome-red: linear-gradient(180deg, #ff9b94 0%, #f0202a 30%, #a8000c 49%, #3a0004 52%, #c4101b 70%, #ff6d66 100%);
+  --ltr-shadow: drop-shadow(0 3px 0 rgba(0, 0, 0, .1));
+  --ltr-shadow-red: drop-shadow(0 8px 20px rgba(229, 18, 31, .25));
+  --tyre-tread: #d6d6db;
+  --tyre-mark: #3a3d44;
+  --glow: rgba(229, 18, 31, .14);
+  --shadow-lg: 0 24px 70px rgba(0, 0, 0, .16);
+  color-scheme: light;
+}
+html.big { font-size: 112.5%; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text-2); font-family: var(--font-body); font-size: 1rem; line-height: 1.55; overflow-x: hidden; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; transition: background-color .4s, color .4s; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--bg); }
+#sparks { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+main, header, footer { position: relative; z-index: 1; }
+.wrap { width: 100%; max-width: 1180px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+button { font-family: inherit; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+/* loader */
+.loader { position: fixed; inset: 0; z-index: 100; overflow: hidden; background: var(--loader-bg); display: grid; place-content: center; justify-items: center; gap: 26px; text-align: center; animation: loaderOut .8s 2.5s cubic-bezier(.7, 0, .3, 1) forwards; }
+.ride { font-family: var(--font-display); font-weight: 900; text-transform: uppercase; line-height: .9; animation: ride 1.1s .1s cubic-bezier(.2, .9, .2, 1) both; }
+.ride span { display: block; color: transparent; -webkit-background-clip: text; background-clip: text; }
+.ride .l1 { font-size: clamp(36px, 12.6vw, 140px); background-image: var(--chrome); filter: var(--ltr-shadow); }
+.ride .l2 { font-size: clamp(54px, 19vw, 210px); background-image: var(--chrome-red); filter: var(--ltr-shadow-red); }
+.welcome { margin: 0; font-size: clamp(.8rem, 3.2vw, 1.25rem); letter-spacing: .45em; padding-left: .45em; text-transform: uppercase; color: var(--muted); animation: fadeUp .8s 1.2s both; }
+.load-bar { width: min(260px, 60vw); height: 3px; background: var(--line-2); position: relative; overflow: hidden; border-radius: 2px; animation: fadeUp .6s 1s both; }
+.load-bar::after { content: ""; position: absolute; inset: 0; background: var(--red); box-shadow: 0 0 12px var(--red); transform: scaleX(0); transform-origin: left; animation: fill 1.9s .6s cubic-bezier(.5, 0, .3, 1) forwards; }
+
+/* nav */
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: var(--nav-bg); -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px); border-bottom: 1px solid var(--line); transition: background-color .4s; }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 10px; }
+.brand { font-family: var(--font-display); font-weight: 900; font-size: .9rem; letter-spacing: .04em; text-decoration: none; display: flex; align-items: center; gap: 10px; white-space: nowrap; color: var(--text); }
+.brand i { width: 12px; height: 12px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 3px rgba(229, 18, 31, .25), 0 0 18px var(--red); animation: pulse 1.6s ease-in-out infinite; }
+.nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
+.nav ul a { text-decoration: none; font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; position: relative; padding: 4px 0; color: var(--text-2); transition: color .2s; }
+.nav ul a:hover { color: var(--text); }
+.nav ul a::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--red); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+.nav ul a:hover::after { transform: scaleX(1); }
+.tools { display: flex; align-items: center; gap: 8px; }
+.iconbtn { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--line-2); border-radius: 12px; background: transparent; color: var(--text-2); cursor: pointer; transition: border-color .2s, color .2s, background-color .2s; }
+.iconbtn:hover, .iconbtn[aria-expanded="true"] { border-color: var(--red); color: var(--text); }
+.iconbtn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.iconbtn.burger { display: none; }
+.progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--red); box-shadow: 0 0 10px var(--red); transform: scaleX(var(--p, 0)); transform-origin: left; }
+@media (max-width: 860px) {
+  .nav ul { display: none; }
+  .iconbtn.burger { display: grid; }
+  .brand { font-size: .8rem; }
+  .brand i { display: none; }
+  .nav .btn { padding: 0 16px; }
+}
+.sheet { position: fixed; z-index: 55; left: 0; right: 0; top: calc(env(safe-area-inset-top, 0px) + 61px); padding: 8px max(16px, env(safe-area-inset-right, 0px)) 18px max(16px, env(safe-area-inset-left, 0px)); background: var(--nav-bg); -webkit-backdrop-filter: saturate(180%) blur(22px); backdrop-filter: saturate(180%) blur(22px); border-bottom: 1px solid var(--line); animation: sheetIn .3s cubic-bezier(.2, .9, .2, 1) both; }
+.sheet a { display: block; padding: 14px 4px; font-size: 1.05rem; text-decoration: none; color: var(--text); border-bottom: 1px solid var(--line); }
+.sheet a:last-child { border-bottom: 0; }
+
+/* settings */
+.pop { position: fixed; z-index: 70; top: calc(env(safe-area-inset-top, 0px) + 62px); right: max(12px, env(safe-area-inset-right, 0px)); width: min(350px, calc(100vw - 24px)); padding: 18px 18px 14px; border: 1px solid var(--line-2); border-radius: var(--r); background: var(--panel); -webkit-backdrop-filter: saturate(180%) blur(24px); backdrop-filter: saturate(180%) blur(24px); box-shadow: var(--shadow-lg); animation: popIn .28s cubic-bezier(.2, .9, .2, 1) both; color: var(--text-2); }
+.pop h3 { margin: 0 0 6px; font-family: var(--font-display); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--text); }
+.set { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+.set label, .set .lbl { font-size: .92rem; color: var(--text); }
+.set small { display: block; font-size: .75rem; color: var(--faint); }
+.seg { display: flex; padding: 3px; border-radius: 99px; background: var(--seg-bg); border: 1px solid var(--line); flex: none; }
+.seg button { font-size: .78rem; padding: 6px 11px; border: 0; border-radius: 99px; background: transparent; color: var(--muted); cursor: pointer; transition: background-color .2s, color .2s; white-space: nowrap; }
+.seg button[aria-pressed="true"] { background: var(--red); color: #fff; }
+.switch { position: relative; flex: none; width: 46px; height: 28px; padding: 0; border-radius: 99px; border: 1px solid var(--line-2); background: var(--seg-bg); cursor: pointer; transition: background-color .25s, border-color .25s; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--muted); transition: transform .3s cubic-bezier(.3, 1.4, .5, 1), background-color .25s; }
+.switch[aria-checked="true"] { background: var(--red); border-color: var(--red); }
+.switch[aria-checked="true"]::after { transform: translateX(18px); background: #fff; }
+.pop .reset { width: 100%; margin-top: 8px; padding: 10px; font-size: .82rem; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; transition: border-color .2s, color .2s; }
+.pop .reset:hover { border-color: var(--red); color: var(--text); }
+
+/* buttons */
+.btn { --h: 54px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: var(--h); padding: 0 30px; border: 0; cursor: pointer; font-family: var(--font-display); font-weight: 800; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: #fff;
+  background: linear-gradient(180deg, #ff3b3b, var(--red) 45%, var(--red-deep)); clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%); position: relative; overflow: hidden; transition: transform .2s, filter .2s; }
+.btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 35%, rgba(255, 255, 255, .55) 50%, transparent 65%); transform: translateX(-120%); animation: sweep 3.2s ease-in-out infinite; }
+.btn:hover { transform: translateY(-3px) scale(1.03); filter: brightness(1.12); }
+.btn:active { transform: translateY(0) scale(.98); }
+.btn.ghost { background: transparent; color: var(--text-2); box-shadow: inset 0 0 0 2px var(--line-3); clip-path: none; border-radius: 6px; }
+.btn.ghost::after { display: none; }
+.btn.ghost:hover { box-shadow: inset 0 0 0 2px var(--red); color: var(--text); }
+
+/* hero */
+.hero { position: relative; overflow: hidden; padding-block: clamp(56px, 12vw, 120px) clamp(56px, 9vw, 100px); text-align: center; }
+.tyre { position: absolute; left: 50%; top: 50%; width: min(130vw, 880px); aspect-ratio: 1; max-width: none; translate: -50% -50%; opacity: .5; animation: spin 18s linear infinite; z-index: 0; }
+.tyre .t1 { stroke: var(--tyre-tread); } .tyre .t2, .tyre .t3 { stroke: var(--tyre-mark); } .tyre .hub { fill: var(--bg); }
+.glow { position: absolute; inset: 0; background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 40%), var(--glow), transparent 60%); z-index: 0; }
+.hero .wrap { position: relative; z-index: 2; }
+.tag { display: inline-flex; gap: 10px; align-items: center; padding: 7px 16px; margin-bottom: 26px; font-size: .75rem; letter-spacing: .24em; text-transform: uppercase; color: var(--text-2); border: 1px solid var(--line-2); border-radius: 99px; background: var(--nav-bg); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); animation: rise .8s calc(.1s + var(--t0)) both; }
+.tag b { color: var(--red); font-weight: 700; }
+h1 { margin: 0; line-height: .9; font-family: var(--font-display); font-weight: 900; text-transform: uppercase; }
+.line { display: block; white-space: nowrap; }
+.line.one { font-size: clamp(36px, 12.6vw, 150px); }
+.line.two { font-size: clamp(54px, 19vw, 230px); margin-top: .02em; }
+.ltr { display: inline-block; color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-image: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .95) 50%, transparent 62%), var(--chrome); background-size: 300% 100%, 100% 100%; background-repeat: no-repeat; filter: var(--ltr-shadow);
+  animation: letter .9s calc(var(--i) * 70ms + .2s + var(--t0)) cubic-bezier(.2, 1.2, .3, 1) both, shine 4.6s calc(var(--i) * 140ms + 1.4s + var(--t0)) ease-in-out infinite; }
+.two .ltr { background-image: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .9) 50%, transparent 62%), var(--chrome-red); filter: var(--ltr-shadow-red); }
+.cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: clamp(28px, 5vw, 44px); animation: rise .8s calc(.9s + var(--t0)) both; }
+
+/* ticker */
+.ticker { overflow: hidden; border-block: 1px solid var(--line); background: var(--ticker-bg); transform: rotate(-1.2deg); margin-block: 10px; }
+.ticker.alt { transform: rotate(1.2deg); background: var(--red); border-color: transparent; }
+.track { display: flex; width: max-content; animation: marquee 26s linear infinite; }
+.ticker.alt .track { animation-direction: reverse; animation-duration: 32s; }
+.track span { font-family: var(--font-display); font-weight: 900; font-size: clamp(22px, 4vw, 40px); text-transform: uppercase; padding: 14px 28px; white-space: nowrap; -webkit-text-stroke: 1.5px var(--text-2); color: transparent; display: inline-flex; align-items: center; gap: 56px; }
+.track span::after { content: "✦"; -webkit-text-stroke: 0; color: var(--red); }
+.ticker.alt .track span { -webkit-text-stroke: 0; color: #fff; }
+.ticker.alt .track span::after { color: #09070a; }
+
+/* sections */
+section { padding-block: clamp(72px, 11vw, 140px); scroll-margin-top: 70px; }
+.eyebrow { font-size: .75rem; letter-spacing: .3em; text-transform: uppercase; color: var(--red); font-weight: 700; margin: 0 0 12px; }
+h2 { font-family: var(--font-display); font-weight: 900; text-transform: uppercase; font-size: clamp(30px, 6vw, 64px); line-height: 1; letter-spacing: -.01em; margin: 0 0 14px; text-wrap: balance; background: var(--chrome); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sub { max-width: 560px; margin: 0 0 clamp(28px, 5vw, 52px); font-size: clamp(1rem, 2vw, 1.2rem); color: var(--muted); }
+.sub b { color: var(--text); font-weight: 700; }
+.rv { transform: translateY(46px) scale(.97); transition: transform .8s cubic-bezier(.2, .9, .2, 1); transition-delay: calc(var(--d, 0) * 80ms); }
+.rv.in { transform: none; }
+
+/* team */
+.crew { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; perspective: 900px; }
+@media (max-width: 900px) { .crew { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 380px) { .crew { grid-template-columns: minmax(0, 1fr); } }
+.rider { position: relative; overflow: hidden; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); }
+.rider.rv { transition: transform .8s cubic-bezier(.2, .9, .2, 1), border-color .3s, box-shadow .3s, scale .15s; transition-delay: calc(var(--d, 0) * 80ms), 0s, 0s, 0s; }
+.rider.pressed { scale: .96; }
+.rider:hover, .rider.on { border-color: var(--red); box-shadow: 0 0 0 1px var(--red), 0 18px 50px rgba(229, 18, 31, .26); }
+.rider::before { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: radial-gradient(260px circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, .14), transparent 60%); opacity: 0; transition: opacity .3s; }
+:root[data-site-theme="light"] .rider::before { background: radial-gradient(260px circle at var(--gx, 50%) var(--gy, 0%), rgba(229, 18, 31, .08), transparent 60%); }
+.rider:hover::before { opacity: 1; }
+.tilt { position: relative; min-height: 210px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; transform-style: preserve-3d; transition: transform .15s ease-out; }
+.avatar { position: relative; z-index: 1; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--faint); font-family: var(--font-display); font-weight: 800; font-size: 1.4rem; line-height: 1; transition: border-color .3s, color .3s; }
+.rider:hover .avatar, .rider.on .avatar { border-color: var(--red); color: var(--red); }
+.wheel { position: absolute; right: -40px; top: -40px; width: 130px; height: 130px; border-radius: 50%; border: 18px dashed rgba(229, 18, 31, .5); animation: spin 9s linear infinite; }
+.bar { display: block; height: 3px; width: 28px; background: var(--red); margin-bottom: 12px; transition: width .4s; position: relative; z-index: 1; border-radius: 2px; }
+.rider:hover .bar, .rider.on .bar { width: 72px; }
+.nick { position: relative; z-index: 1; display: block; font-family: var(--font-display); font-weight: 800; font-size: clamp(1rem, 2.2vw, 1.5rem); line-height: 1.15; overflow-wrap: anywhere; color: var(--text); }
+.on .wheel { animation: spin 1.4s linear infinite; border-color: rgba(229, 18, 31, .9); }
+.on .nick { animation: idle .16s linear infinite; }
+.rev .wheel { animation: spinfast .95s cubic-bezier(.3, .7, .3, 1); }
+.rev .nick { animation: lean .95s cubic-bezier(.3, .7, .3, 1); }
+.rip { position: absolute; z-index: 4; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(229, 18, 31, .8), transparent 70%); animation: ripple .7s ease-out forwards; }
+.sp { position: absolute; z-index: 4; width: 5px; height: 5px; margin: -2px 0 0 -2px; border-radius: 50%; pointer-events: none; background: #ffb08c; box-shadow: 0 0 8px var(--red); animation: fly .7s ease-out forwards; }
+.brr { position: absolute; z-index: 5; pointer-events: none; font-family: var(--font-display); font-weight: 900; font-size: 1.25rem; color: #fff; white-space: nowrap; text-shadow: 0 0 12px var(--red), 2px 2px 0 var(--red-deep); animation: brr .95s ease-out forwards; }
+
+/* soon frames */
+.reel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 800px) { .reel { grid-template-columns: minmax(0, 1fr); } }
+.frame { position: relative; aspect-ratio: 16 / 9; max-width: 100%; overflow: hidden; background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r); display: grid; place-items: center; }
+:root[data-site-theme="light"] .frame { background: #e9e9ee; }
+.frame::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, var(--line) 0 1px, transparent 1px 4px); animation: scan 3s linear infinite; }
+.frame::after { content: ""; position: absolute; left: 0; right: 0; height: 40%; background: linear-gradient(180deg, transparent, rgba(229, 18, 31, .26), transparent); animation: scanbar 3.4s ease-in-out infinite; animation-delay: calc(var(--d, 0) * 500ms); }
+.frame .play { position: relative; z-index: 1; width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--text-2); display: grid; place-items: center; }
+.frame .play::after { content: ""; border-left: 18px solid var(--text-2); border-block: 11px solid transparent; margin-left: 5px; }
+.frame small { position: absolute; z-index: 1; left: 14px; bottom: 10px; font-size: .7rem; letter-spacing: .24em; text-transform: uppercase; color: var(--red); font-weight: 700; }
+.frame .rec { position: absolute; z-index: 1; right: 14px; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: var(--red); animation: pulse 1.2s infinite; }
+
+/* merch */
+.merch { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
+@media (max-width: 800px) { .merch { grid-template-columns: minmax(0, 1fr); } }
+.soon { font-family: var(--font-display); font-weight: 900; font-size: clamp(48px, 11vw, 120px); line-height: .95; text-transform: uppercase; margin: 0 0 20px; background: var(--chrome-red); -webkit-background-clip: text; background-clip: text; color: transparent; animation: flick 5s steps(1) infinite; }
+.merch p { max-width: 440px; color: var(--muted); margin: 0 0 28px; }
+.tee { width: 100%; max-width: 420px; justify-self: center; overflow: visible; animation: float 5s ease-in-out infinite; }
+.tee path { fill: rgba(229, 18, 31, .06); stroke: var(--text-2); stroke-width: 1.6; stroke-linejoin: round; stroke-dasharray: 8 6; animation: dash 18s linear infinite; }
+.tee .logo { fill: none; stroke: var(--red); stroke-width: 1.4; stroke-dasharray: none; animation: pulse 2s infinite; }
+
+/* socials */
+.nets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 800px; }
+@media (max-width: 600px) { .nets { grid-template-columns: minmax(0, 1fr); } }
+.net { position: relative; display: flex; align-items: center; gap: 18px; padding: 22px; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); transition: border-color .3s, transform .3s; }
+.net:hover { border-color: var(--red); transform: translateY(-4px); }
+.net::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .08) 50%, transparent 60%); transform: translateX(-130%); animation: sweep 5s ease-in-out infinite; }
+.net .badge { flex: none; width: 64px; height: 64px; display: grid; place-items: center; font-family: var(--font-display); font-weight: 900; font-size: 1.4rem; color: #fff; background: linear-gradient(180deg, #ff3b3b, var(--red) 45%, var(--red-deep)); clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); animation: float 4s ease-in-out infinite; }
+.net h3 { margin: 0; font-family: var(--font-display); font-size: 1.1rem; color: var(--text); }
+.net p { margin: 2px 0 0; color: var(--muted); font-size: .9rem; }
+.net .soon-tag { margin-left: auto; flex: none; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--red); font-weight: 700; border: 1px solid var(--red); border-radius: 99px; padding: 4px 10px; animation: pulse 1.6s infinite; }
+
+/* join */
+.join { text-align: center; }
+.join .box { padding: clamp(36px, 7vw, 80px) clamp(18px, 5vw, 60px); border: 1px solid var(--line); border-radius: calc(var(--r) + 6px); background: radial-gradient(600px circle at 50% 0%, rgba(229, 18, 31, .2), transparent 70%), var(--panel); position: relative; overflow: hidden; }
+.join h2 { margin-bottom: 20px; }
+.join p { max-width: 520px; margin: 0 auto 30px; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 0 auto 34px; max-width: 640px; padding: 0; list-style: none; }
+.chips li { padding: 6px 14px; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--line-2); border-radius: 99px; color: var(--text-2); }
+.pulse-btn { position: relative; display: inline-block; }
+.pulse-btn::before, .pulse-btn::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--red); animation: ring 2.4s ease-out infinite; pointer-events: none; }
+.pulse-btn::after { animation-delay: 1.2s; }
+.contact { margin: 28px auto 0; font-size: .95rem; color: var(--muted); }
+.contact a { color: var(--text); font-weight: 700; text-decoration: none; border-bottom: 2px solid var(--red); user-select: all; }
+.contact a.ai-link { font-weight: 500; border-bottom-color: var(--line-3); user-select: auto; }
+
+/* WERSTAK AI */
+.ai-shell { max-width: 860px; margin-inline: auto; border: 1px solid var(--line-2); border-radius: calc(var(--r) + 6px); background: var(--panel); overflow: hidden; box-shadow: var(--shadow-lg); }
+.ai-head { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-bottom: 1px solid var(--line); background: linear-gradient(90deg, rgba(229, 18, 31, .22), transparent 70%); }
+.ai-face { position: relative; flex: none; width: 54px; height: 54px; }
+.ai-face img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid var(--red); box-shadow: 0 0 0 3px rgba(229, 18, 31, .2), 0 0 24px rgba(229, 18, 31, .35); background: #0d0a0e; }
+.ai-face i { position: absolute; right: 0; bottom: 2px; width: 12px; height: 12px; border-radius: 50%; background: #2fd14a; border: 2px solid var(--bg-2); box-shadow: 0 0 8px #2fd14a; animation: pulse 2s infinite; }
+.ai-name { font-family: var(--font-display); font-weight: 800; font-size: 1rem; letter-spacing: .06em; line-height: 1.2; color: var(--text); }
+.ai-sub { font-size: .85rem; color: var(--muted); }
+.msgs { height: min(460px, 64vh); overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 12px; scrollbar-width: thin; }
+.row { display: flex; align-items: flex-end; gap: 10px; align-self: flex-start; max-width: 92%; }
+.row .av { flex: none; width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 1px solid var(--red); background: #0d0a0e; animation: msgIn .4s both; }
+.m { padding: 11px 14px; font-size: .95rem; line-height: 1.5; overflow-wrap: anywhere; min-width: 0; animation: msgIn .4s cubic-bezier(.2, .9, .2, 1) both; }
+.m.bot { background: var(--bubble); border: 1px solid var(--line); border-radius: 4px 16px 16px 16px; color: var(--text-2); }
+.m.me { align-self: flex-end; max-width: 88%; background: linear-gradient(180deg, #ff3b3b, var(--red-deep)); color: #fff; border-radius: 16px 4px 16px 16px; }
+.m p { margin: 0 0 8px; }
+.m p:last-child { margin-bottom: 0; }
+.m .note { font-size: .75rem; color: var(--faint); margin-top: 8px; }
+.m pre { margin: 8px 0 0; padding: 10px 12px; background: var(--input-bg); border: 1px dashed var(--line-3); border-radius: 10px; font: inherit; font-size: .82rem; white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; color: var(--text); }
+.acts, .fu { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.acts a, .acts button { font-size: .82rem; padding: 7px 14px; border: 1px solid var(--line-3); border-radius: 99px; background: transparent; color: var(--text-2); text-decoration: none; cursor: pointer; transition: border-color .2s, color .2s; }
+.acts a.primary { background: var(--red); border-color: var(--red); color: #fff; }
+.acts a:hover, .acts button:hover { border-color: var(--red); color: var(--text); }
+.acts a.primary:hover { color: #fff; filter: brightness(1.1); }
+.fu button, .quick button { font-size: .82rem; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line-2); background: var(--seg-bg); color: var(--text-2); cursor: pointer; text-align: left; transition: border-color .2s, background-color .2s, color .2s; }
+.fu button:hover, .quick button:hover { border-color: var(--red); background: rgba(229, 18, 31, .14); color: var(--text); }
+.typing { display: flex; gap: 5px; padding: 15px 16px; background: var(--bubble); border: 1px solid var(--line); border-radius: 4px 16px 16px 16px; }
+.typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: dot 1s infinite; }
+.typing i:nth-child(2) { animation-delay: .15s; }
+.typing i:nth-child(3) { animation-delay: .3s; }
+.quick { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 18px; border-top: 1px solid var(--line); }
+.ask { display: flex; gap: 10px; padding: 14px 18px 18px; border-top: 1px solid var(--line); }
+.ask input { flex: 1; min-width: 0; min-height: 48px; padding: 0 16px; font: inherit; font-size: 16px; color: var(--text); background: var(--input-bg); border: 1px solid var(--line-2); border-radius: 14px; transition: border-color .2s, box-shadow .2s; }
+.ask input::placeholder { color: var(--faint); }
+.ask input:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(229, 18, 31, .22); }
+.ask .btn { --h: 48px; padding: 0 22px; font-size: .75rem; }
+details.all { border-top: 1px solid var(--line); padding: 0 18px; }
+details.all summary { cursor: pointer; padding: 14px 0; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); list-style: none; display: flex; justify-content: space-between; }
+details.all summary::-webkit-details-marker { display: none; }
+details.all summary::after { content: "+"; color: var(--red); font-size: 1.15rem; line-height: 1; transition: rotate .3s; }
+details.all[open] summary::after { rotate: 45deg; }
+.groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; padding-bottom: 18px; }
+@media (max-width: 640px) { .groups { grid-template-columns: minmax(0, 1fr); } }
+.groups h4 { margin: 0 0 8px; font-family: var(--font-display); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--red); }
+.groups button { display: block; width: 100%; margin: 0 0 4px; padding: 6px 0; font-size: .9rem; color: var(--text-2); background: none; border: 0; border-bottom: 1px solid var(--line); text-align: left; cursor: pointer; transition: color .2s, border-color .2s; }
+.groups button:hover { color: var(--text); border-bottom-color: var(--red); }
+.fab { position: fixed; z-index: 40; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); --h: 48px; padding: 0 22px; font-size: .75rem; transition: opacity .3s, transform .3s; }
+.fab.hide { opacity: 0; pointer-events: none; transform: translateY(20px); }
+.fab i { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: pulse 1.2s infinite; }
+
+/* mascot */
+.mascot { --mh: 150px; position: fixed; z-index: 45; left: 0; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); width: 0; height: 0; transition: opacity .4s; }
+@media (max-width: 640px) { .mascot { --mh: 116px; } }
+.mascot.away { opacity: 0; pointer-events: none; }
+.mwalk { position: absolute; left: 0; bottom: 0; width: 96px; transition-property: transform; transition-timing-function: linear; will-change: transform; }
+.mbody { position: relative; display: block; width: 96px; height: var(--mh); padding: 0; border: 0; background: none; cursor: pointer; rotate: var(--lean, 0deg); transition: rotate .4s; -webkit-tap-highlight-color: transparent; }
+.mbody::after { content: ""; position: absolute; left: 50%; bottom: -4px; width: 64px; height: 12px; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .45), transparent); z-index: -1; }
+.mbody img { position: absolute; left: 50%; bottom: 0; translate: -50% 0; transform-origin: 50% 100%; max-width: none; transition: opacity .35s; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .4)); }
+.mbody .stand { height: var(--mh); }
+.mbody .sit { height: calc(var(--mh) * .66); opacity: 0; }
+.mbody.sit .stand { opacity: 0; }
+.mbody.sit .sit { opacity: 1; animation: breathe 3.2s ease-in-out infinite; }
+.mbody.walking .stand { animation: waddle .55s ease-in-out infinite; }
+.mbody:hover .stand { filter: drop-shadow(0 0 12px rgba(229, 18, 31, .55)) drop-shadow(0 6px 10px rgba(0, 0, 0, .4)); }
+.bubble { position: absolute; bottom: calc(var(--mh) + 10px); left: 0; width: 264px; padding: 12px 14px 10px; border: 1px solid var(--line-2); border-radius: 16px 16px 16px 4px; background: var(--panel); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: var(--shadow-lg); animation: msgIn .35s cubic-bezier(.2, .9, .2, 1) both; pointer-events: auto; color: var(--text-2); }
+.bubble header { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-family: var(--font-display); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--red); }
+.bubble header img { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--red); object-fit: cover; }
+.bubble p { margin: 0; font-size: .9rem; line-height: 1.45; }
+.bubble .bacts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.bubble .bacts button { font-size: .75rem; padding: 5px 10px; border-radius: 99px; border: 1px solid var(--line-2); background: var(--seg-bg); color: var(--text-2); cursor: pointer; transition: border-color .2s, color .2s; }
+.bubble .bacts button:hover { border-color: var(--red); color: var(--text); }
+.mback { position: fixed; z-index: 45; left: max(12px, env(safe-area-inset-left, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); width: 48px; height: 48px; padding: 0; border-radius: 50%; border: 2px solid var(--red); background: #0d0a0e; cursor: pointer; overflow: hidden; box-shadow: 0 0 0 3px rgba(229, 18, 31, .2), var(--shadow-lg); transition: transform .2s; animation: msgIn .4s both; }
+.mback:hover { transform: scale(1.08); }
+.mback img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+footer { padding-block: 36px 90px; border-top: 1px solid var(--line); text-align: center; font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; color: var(--faint); }
+
+/* keyframes */
+@keyframes spin { to { rotate: 360deg; } }
+@keyframes spinfast { from { rotate: 0deg; } to { rotate: 900deg; } }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes ride { 0% { transform: translateX(-130vw) skewX(-26deg); filter: blur(12px); } 70% { transform: translateX(2%) skewX(8deg); filter: blur(0); } 100% { transform: none; } }
+@keyframes fill { to { transform: scaleX(1); } }
+@keyframes loaderOut { to { transform: translateY(-100%); visibility: hidden; } }
+@keyframes letter { from { opacity: 0; transform: translateY(70%) skewY(12deg) scale(.85); } to { opacity: 1; transform: none; } }
+@keyframes shine { 0%, 55% { background-position: 130% 0, 0 0; } 100% { background-position: -30% 0, 0 0; } }
+@keyframes sweep { 0%, 55% { transform: translateX(-130%); } 100% { transform: translateX(130%); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes pulse { 50% { opacity: .35; } }
+@keyframes ring { from { transform: scale(1); opacity: .9; } to { transform: scale(1.35, 1.8); opacity: 0; } }
+@keyframes scan { to { background-position: 0 40px; } }
+@keyframes scanbar { 0% { top: -40%; } 100% { top: 100%; } }
+@keyframes float { 50% { transform: translateY(-14px) rotate(-1.5deg); } }
+@keyframes dash { to { stroke-dashoffset: -280; } }
+@keyframes flick { 0%, 91%, 95%, 100% { opacity: 1; } 92%, 94% { opacity: .55; } 93% { opacity: 1; } }
+@keyframes lean { 30% { transform: translateX(10px) skewX(-10deg) scale(1.06); } 60% { transform: translateX(14px) skewX(-10deg) scale(1.06); } 100% { transform: none; } }
+@keyframes idle { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(1px, -1px); } 50% { transform: translate(-1px, 1px); } 75% { transform: translate(1px, 1px); } }
+@keyframes ripple { to { transform: scale(16); opacity: 0; } }
+@keyframes fly { to { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+@keyframes brr { 0% { transform: translate(-50%, 0) scale(.4) rotate(-6deg); opacity: 0; } 20% { transform: translate(-50%, -10px) scale(1.15) rotate(-6deg); opacity: 1; } 100% { transform: translate(-50%, -54px) scale(1) rotate(-6deg); opacity: 0; } }
+@keyframes msgIn { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes popIn { from { opacity: 0; transform: translateY(-8px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes sheetIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+@keyframes dot { 0%, 100% { opacity: .3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-4px); } }
+@keyframes waddle { 0%, 100% { transform: rotate(-3deg) translateY(0); } 25% { transform: rotate(0) translateY(-5px); } 50% { transform: rotate(3deg) translateY(0); } 75% { transform: rotate(0) translateY(-5px); } }
+@keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.025, 1.04); } }
+
+html.calm *, html.calm *::before, html.calm *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+html.calm .rv { transform: none; }
+html.calm .loader, html.calm #sparks { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .rv { transform: none; }
+  .loader, #sparks { display: none; }
+}
+</style>
+<script>
+/* apply saved theme and size before the first paint */
+(function () {
+  try {
+    var s = JSON.parse(localStorage.getItem("werstak:settings") || "{}"), r = document.documentElement;
+    var t = s.theme || "dark";
+    if (t === "auto") t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    r.setAttribute("data-site-theme", t);
+    if (s.size === "big") r.classList.add("big");
+    var m = s.motion || (matchMedia("(prefers-reduced-motion: reduce)").matches ? "calm" : "full");
+    if (m === "calm") r.classList.add("calm");
+  } catch (e) {}
+})();
+</script>
+
+<div class="loader" aria-hidden="true">
+  <div class="ride"><span class="l1">WERSTAK</span><span class="l2">TEAM</span></div>
+  <p class="welcome">Добро пожаловать</p>
+  <div class="load-bar"></div>
+</div>
+
+<canvas id="sparks" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><i></i>WERSTAK TEAM</a>
+    <ul>
+      <li><a href="#team">О команде</a></li>
+      <li><a href="#media">Видео</a></li>
+      <li><a href="#merch">Мерч</a></li>
+      <li><a href="#social">Сети</a></li>
+      <li><a href="#ai">WERSTAK AI</a></li>
+    </ul>
+    <div class="tools">
+      <button class="iconbtn" id="setBtn" type="button" aria-label="Настройки" aria-expanded="false" aria-controls="pop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+      <button class="iconbtn burger" id="burger" type="button" aria-label="Меню" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+      <a class="btn" href="#join" style="--h:40px;padding:0 20px;font-size:.75rem">Вступить</a>
+    </div>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<nav class="sheet" id="sheet" hidden aria-label="Разделы">
+  <a href="#team">О команде</a><a href="#media">Видео</a><a href="#merch">Мерч</a><a href="#social">Сети</a><a href="#ai">WERSTAK AI</a>
+</nav>
+
+<div class="pop" id="pop" role="dialog" aria-label="Настройки" hidden>
+  <h3>Настройки</h3>
+  <div class="set"><div><span class="lbl">Тема</span></div>
+    <div class="seg" role="group" aria-label="Тема"><button type="button" data-set="theme" data-val="dark">Тёмная</button><button type="button" data-set="theme" data-val="light">Светлая</button><button type="button" data-set="theme" data-val="auto">Авто</button></div></div>
+  <div class="set"><div><span class="lbl">Размер текста</span></div>
+    <div class="seg" role="group" aria-label="Размер текста"><button type="button" data-set="size" data-val="normal">Обычный</button><button type="button" data-set="size" data-val="big">Крупный</button></div></div>
+  <div class="set"><div><span class="lbl">Анимации</span><small>Меньше анимаций, если сайт тормозит</small></div>
+    <div class="seg" role="group" aria-label="Анимации"><button type="button" data-set="motion" data-val="full">Все</button><button type="button" data-set="motion" data-val="calm">Меньше</button></div></div>
+  <div class="set"><div><span class="lbl">Маскот</span><small>Ходит по сайту</small></div><button class="switch" type="button" role="switch" data-toggle="mascot" aria-checked="true" aria-label="Маскот"></button></div>
+  <div class="set"><div><span class="lbl">Советы маскота</span><small>Подсказки по разделам</small></div><button class="switch" type="button" role="switch" data-toggle="tips" aria-checked="true" aria-label="Советы маскота"></button></div>
+  <div class="set"><div><span class="lbl">Искры на фоне</span></div><button class="switch" type="button" role="switch" data-toggle="sparks" aria-checked="true" aria-label="Искры на фоне"></button></div>
+  <button class="reset" type="button" id="resetSet">Сбросить настройки</button>
+</div>
+
+<main id="top">
+  <div class="hero" id="hero">
+    <svg class="tyre" viewBox="0 0 400 400" aria-hidden="true">
+      <circle class="t1" cx="200" cy="200" r="186" fill="none" stroke-width="28"/>
+      <circle class="t2" cx="200" cy="200" r="186" fill="none" stroke-opacity=".5" stroke-width="28" stroke-dasharray="9 11"/>
+      <circle cx="200" cy="200" r="168" fill="none" stroke="#e5121f" stroke-width="3"/>
+      <circle class="t2" cx="200" cy="200" r="120" fill="none" stroke-opacity=".6" stroke-width="2"/>
+      <g class="t3" stroke-opacity=".45" stroke-width="1.5">
+        <line x1="200" y1="80" x2="200" y2="320"/><line x1="80" y1="200" x2="320" y2="200"/>
+        <line x1="115" y1="115" x2="285" y2="285"/><line x1="285" y1="115" x2="115" y2="285"/>
+        <line x1="140" y1="86" x2="260" y2="314"/><line x1="260" y1="86" x2="140" y2="314"/>
+        <line x1="86" y1="140" x2="314" y2="260"/><line x1="314" y1="140" x2="86" y2="260"/>
+      </g>
+      <circle class="hub" cx="200" cy="200" r="22" stroke="#e5121f" stroke-width="3"/>
+    </svg>
+    <div class="glow"></div>
+    <div class="wrap">
+      <div class="tag"><b>стант</b> · эндуро · питбайки</div>
+      <h1 aria-label="WERSTAK TEAM">
+        <span class="line one" aria-hidden="true"><span class="ltr" style="--i:0">W</span><span class="ltr" style="--i:1">E</span><span class="ltr" style="--i:2">R</span><span class="ltr" style="--i:3">S</span><span class="ltr" style="--i:4">T</span><span class="ltr" style="--i:5">A</span><span class="ltr" style="--i:6">K</span></span>
+        <span class="line two" aria-hidden="true"><span class="ltr" style="--i:7">T</span><span class="ltr" style="--i:8">E</span><span class="ltr" style="--i:9">A</span><span class="ltr" style="--i:10">M</span></span>
+      </h1>
+      <div class="cta-row">
+        <a class="btn" href="#join">Вступить</a>
+        <a class="btn ghost" href="#team">Кто в команде</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true"><div class="track">
+    <span>Стант</span><span>Эндуро</span><span>Питбайки</span><span>Wheelie</span><span>Стант</span><span>Эндуро</span><span>Питбайки</span><span>Wheelie</span>
+    <span>Стант</span><span>Эндуро</span><span>Питбайки</span><span>Wheelie</span><span>Стант</span><span>Эндуро</span><span>Питбайки</span><span>Wheelie</span>
+  </div></div>
+
+  <section id="team">
+    <div class="wrap">
+      <p class="eyebrow rv">Состав</p>
+      <h2 class="rv">О команде</h2>
+      <p class="sub rv"><b class="count" data-to="8">8</b> райдеров в команде. Нажмите на карточку и дайте газу.</p>
+      <div class="crew">
+        <article class="rider rv" style="--d:0" role="button" tabindex="0" aria-label="Skipper"><div class="tilt"><div class="wheel"></div><div class="avatar" aria-hidden="true">—</div><div><span class="bar"></span><span class="nick">Skipper</span></div></div></article>
+        <article class="rider rv" style="--d:1" role="button" tabindex="0" aria-label="Kpnrider"><div class="tilt"><div class="wheel"></div><div class="avatar" aria-hidden="true">—</div><div><span class="bar"></span><span class="nick">Kpnrider</span></div></div></article>
+        <article class="rider rv" style="--d:2" role="button" tabindex="0" aria-label="Слот-машина"><div class="tilt"><div class="wheel"></div><div class="avatar" aria-hidden="true">—</div><div><span class="bar"></span><span class="nick">🎰🎰🎰</span></div></div></article>
+        <article class="rider rv" style="--d:3" role="button" tabindex="0" aria-label="Мищаня+"><div class="tilt"><div class="wheel"></div><div class="avatar" aria-hidden="true">—</div><div><span class="bar"></span><span class="nick">Мищаня+</span></div></div></article>
+        <article class="rider rv" style="--d:4" role="button" tabindex="0" aria-label="Аркадий паровозов"><div class="tilt"><div class="wheel"></div><div class="avatar" aria-hidden="true">—</div><div><span class="bar"></span><span class="nick">Аркадий паровозов</span></div></div></article>
+        <article class="rider rv" style="--d:5" role="button" tabindex="0" aria-label="Artem"><div class="tilt"><div class="wheel"></div><div class="avatar" aria-hidden="true">—</div><div><span class="bar"></span><span class="nick">Artem🧌</span></div></div></article>
+        <article class="rider rv" style="--d:6" role="button" tabindex="0" aria-label="cook old"><div class="tilt"><div class="wheel"></div><div class="avatar" aria-hidden="true">—</div><div><span class="bar"></span><span class="nick">cook old👹</span></div></div></article>
+        <article class="rider rv" style="--d:7" role="button" tabindex="0" aria-label="Duyrhcikmen"><div class="tilt"><div class="wheel"></div><div class="avatar" aria-hidden="true">—</div><div><span class="bar"></span><span class="nick">Duyrhcikmen</span></div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker alt" aria-hidden="true"><div class="track">
+    <span>Werstak Team</span><span>Не тормози</span><span>Газ в пол</span><span>Werstak Team</span><span>Не тормози</span><span>Газ в пол</span>
+    <span>Werstak Team</span><span>Не тормози</span><span>Газ в пол</span><span>Werstak Team</span><span>Не тормози</span><span>Газ в пол</span>
+  </div></div>
+
+  <section id="media">
+    <div class="wrap">
+      <p class="eyebrow rv">Видео и фото</p>
+      <h2 class="rv">Трюки в кадре</h2>
+      <p class="sub rv">Ролики и фото с трюками команды появятся здесь.</p>
+      <div class="reel">
+        <div class="frame rv" style="--d:0"><span class="rec"></span><span class="play"></span><small>Скоро</small></div>
+        <div class="frame rv" style="--d:1"><span class="rec"></span><span class="play"></span><small>Скоро</small></div>
+        <div class="frame rv" style="--d:2"><span class="rec"></span><span class="play"></span><small>Скоро</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="merch">
+    <div class="wrap merch">
+      <div>
+        <p class="eyebrow rv">Мерч</p>
+        <div class="soon rv">Скоро</div>
+        <p class="rv">Готовим вещи WERSTAK TEAM. Следите за новостями: как только мерч будет готов, мы объявим об этом здесь.</p>
+        <a class="btn ghost rv" href="#social">Наши сети</a>
+      </div>
+      <svg class="tee rv" viewBox="0 0 120 110" aria-hidden="true">
+        <path d="M32 10 L8 30 L22 44 L32 36 V100 H88 V36 L98 44 L112 30 L88 10 Q60 30 32 10 Z"/>
+        <path class="logo" d="M46 62 H74 M50 74 H70"/>
+      </svg>
+    </div>
+  </section>
+
+  <section id="social">
+    <div class="wrap">
+      <p class="eyebrow rv">Соцсети</p>
+      <h2 class="rv">Мы в сетях</h2>
+      <p class="sub rv">Официальные страницы команды откроем совсем скоро.</p>
+      <div class="nets">
+        <div class="net rv" style="--d:0"><span class="badge">ТГ</span><div><h3>Telegram</h3><p>Канал команды</p></div><span class="soon-tag">Скоро</span></div>
+        <div class="net rv" style="--d:1"><span class="badge">ТТ</span><div><h3>TikTok</h3><p>Трюки и закулисье</p></div><span class="soon-tag">Скоро</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join" class="join">
+    <div class="wrap">
+      <div class="box rv">
+        <p class="eyebrow">Набор открыт</p>
+        <h2>Хочешь в команду?</h2>
+        <p>Контакт для заявок скоро появится здесь. Пока подготовь рассказ о себе, так мы быстрее познакомимся.</p>
+        <ul class="chips">
+          <li>Имя</li><li>Возраст</li><li>Город</li><li>Мотоцикл</li><li>Опыт и трюки</li>
+        </ul>
+        <span class="pulse-btn"><span class="btn" aria-disabled="true" style="opacity:.75;cursor:default">Контакт скоро</span></span>
+        <p class="contact">Не знаете, что написать? <a class="ai-link" href="#ai">Спросите WERSTAK AI</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="ai">
+    <div class="wrap">
+      <p class="eyebrow rv">Поддержка</p>
+      <h2 class="rv">WERSTAK AI</h2>
+      <p class="sub rv">Ответит на вопросы, даст совет и поможет оставить обращение или жалобу.</p>
+      <div class="ai-shell rv">
+        <div class="ai-head">
+          <div class="ai-face"><img src="img/face.webp" alt="" width="54" height="54"><i></i></div>
+          <div><div class="ai-name">WERSTAK AI</div><div class="ai-sub">Кот на связи · поддержка и советы</div></div>
+        </div>
+        <div class="msgs" id="msgs" aria-live="polite"></div>
+        <div class="quick" id="quick"></div>
+        <form class="ask" id="askForm" autocomplete="off">
+          <input id="askInput" type="text" maxlength="400" placeholder="Напишите вопрос своими словами" aria-label="Вопрос для WERSTAK AI">
+          <button class="btn" type="submit">Отправить</button>
+        </form>
+        <details class="all">
+          <summary>Все вопросы</summary>
+          <div class="groups" id="groups"></div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<a class="btn fab" id="fab" href="#ai"><i></i>WERSTAK AI</a>
+
+<div class="mascot" id="mascot">
+  <div class="mwalk" id="mwalk">
+    <div class="bubble" id="bubble" hidden role="status">
+      <header><img src="img/face.webp" alt="">Маскот</header>
+      <p id="btxt"></p>
+      <div class="bacts"><button type="button" id="bNext">Ещё совет</button><button type="button" id="bAsk">Спросить AI</button><button type="button" id="bHide">Скрыть</button></div>
+    </div>
+    <button class="mbody" id="mbody" type="button" aria-label="Маскот WERSTAK TEAM. Нажмите, чтобы получить совет">
+      <img class="stand" src="img/stand.webp" alt="" width="65" height="150">
+      <img class="sit" src="img/sit.webp" alt="" width="94" height="99">
+    </button>
+  </div>
+</div>
+<button class="mback" id="mback" type="button" hidden aria-label="Вернуть маскота" title="Вернуть маскота"><img src="img/face.webp" alt=""></button>
+
+<footer><div class="wrap">WERSTAK TEAM · стант · эндуро · питбайки · 2026</div></footer>
+
+<script>
+// Telegram: change this one line to point every «Вступить» button somewhere else.
+// Контакт для заявок пока не опубликован (будет отдельный аккаунт).
+var root = document.documentElement;
+function calm() { return root.classList.contains("calm") || matchMedia("(prefers-reduced-motion: reduce)").matches; }
+
+/* ---------- settings ---------- */
+var S = (function () {
+  var DEF = { theme: "dark", size: "normal", motion: matchMedia("(prefers-reduced-motion: reduce)").matches ? "calm" : "full", mascot: true, tips: true, sparks: true };
+  try { var j = JSON.parse(localStorage.getItem("werstak:settings") || "null"); if (j) return Object.assign({}, DEF, j); } catch (e) {}
+  return DEF;
+})();
+var DEFAULTS = { theme: "dark", size: "normal", motion: "full", mascot: true, tips: true, sparks: true };
+function saveS() { try { localStorage.setItem("werstak:settings", JSON.stringify(S)); } catch (e) {} }
+function theme() { return S.theme === "auto" ? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") : S.theme; }
+function applyS() {
+  root.setAttribute("data-site-theme", theme());
+  root.classList.toggle("big", S.size === "big");
+  root.classList.toggle("calm", S.motion === "calm");
+  document.querySelectorAll("[data-set]").forEach(function (b) { b.setAttribute("aria-pressed", String(S[b.dataset.set] === b.dataset.val)); });
+  document.querySelectorAll("[data-toggle]").forEach(function (b) { b.setAttribute("aria-checked", String(!!S[b.dataset.toggle])); });
+  window.dispatchEvent(new Event("werstak:settings"));
+}
+(function () {
+  var pop = document.getElementById("pop"), btn = document.getElementById("setBtn"), sheet = document.getElementById("sheet"), burger = document.getElementById("burger");
+  function closePop() { pop.hidden = true; btn.setAttribute("aria-expanded", "false"); }
+  function closeSheet() { sheet.hidden = true; burger.setAttribute("aria-expanded", "false"); }
+  btn.addEventListener("click", function (e) { e.stopPropagation(); var open = pop.hidden; closeSheet(); pop.hidden = !open; btn.setAttribute("aria-expanded", String(open)); });
+  burger.addEventListener("click", function (e) { e.stopPropagation(); var open = sheet.hidden; closePop(); sheet.hidden = !open; burger.setAttribute("aria-expanded", String(open)); });
+  sheet.addEventListener("click", function (e) { if (e.target.tagName === "A") closeSheet(); });
+  document.addEventListener("click", function (e) { if (!pop.hidden && !pop.contains(e.target)) closePop(); if (!sheet.hidden && !sheet.contains(e.target)) closeSheet(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { closePop(); closeSheet(); } });
+  pop.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.set) { S[b.dataset.set] = b.dataset.val; }
+    else if (b.dataset.toggle) { S[b.dataset.toggle] = !S[b.dataset.toggle]; }
+    else if (b.id === "resetSet") { Object.assign(S, DEFAULTS); }
+    else return;
+    saveS(); applyS();
+  });
+  try { matchMedia("(prefers-color-scheme: light)").addEventListener("change", function () { if (S.theme === "auto") applyS(); }); } catch (e) {}
+  applyS();
+})();
+
+/* ---------- scroll reveal, progress, counter ---------- */
+(function () {
+  var els = document.querySelectorAll(".rv");
+  if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("in"); }); }
+  else {
+    var io = new IntersectionObserver(function (list) { list.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }); }, { threshold: 0.12 });
+    els.forEach(function (e) { io.observe(e); });
+  }
+  var bar = document.getElementById("progress"), tick = false;
+  function upd() { tick = false; var h = document.documentElement.scrollHeight - innerHeight; bar.style.setProperty("--p", h > 0 ? Math.min(1, scrollY / h) : 0); }
+  addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+  upd();
+  var cnt = document.querySelector(".count");
+  if (cnt && "IntersectionObserver" in window) {
+    var to = +cnt.dataset.to, done = false;
+    new IntersectionObserver(function (l, o) {
+      if (!l[0].isIntersecting || done) return; done = true; o.disconnect();
+      if (calm()) return;
+      var t0 = performance.now();
+      (function step(t) { var k = Math.min(1, (t - t0) / 900); cnt.textContent = String(Math.max(1, Math.round(to * k))); if (k < 1) requestAnimationFrame(step); })(t0);
+    }, { threshold: 0.6 }).observe(cnt);
+  }
+})();
+
+/* ---------- hero glow ---------- */
+(function () {
+  var hero = document.getElementById("hero");
+  hero.addEventListener("pointermove", function (e) { var r = hero.getBoundingClientRect(); hero.style.setProperty("--mx", (e.clientX - r.left) + "px"); hero.style.setProperty("--my", (e.clientY - r.top) + "px"); });
+})();
+
+/* ---------- rider cards: tilt, click = rev, wheelie, sparks ---------- */
+(function () {
+  function burst(c, x, y) {
+    var r = document.createElement("span"); r.className = "rip"; r.style.left = x + "px"; r.style.top = y + "px"; c.appendChild(r);
+    setTimeout(function () { r.remove(); }, 800);
+    for (var i = 0; i < 14; i++) {
+      var s = document.createElement("span"), a = Math.random() * 6.283, d = 40 + Math.random() * 80;
+      s.className = "sp"; s.style.left = x + "px"; s.style.top = y + "px";
+      s.style.setProperty("--dx", Math.cos(a) * d + "px"); s.style.setProperty("--dy", Math.sin(a) * d - 20 + "px");
+      c.appendChild(s); setTimeout(function (n) { n.remove(); }.bind(null, s), 800);
+    }
+    var t = document.createElement("span"); t.className = "brr"; t.textContent = ["БРРРР!", "ГАЗ!", "БРАААП!"][Math.floor(Math.random() * 3)];
+    t.style.left = x + "px"; t.style.top = y + "px"; c.appendChild(t); setTimeout(function () { t.remove(); }, 1000);
+  }
+  function rev(c, x, y) {
+    c.classList.toggle("on");
+    if (calm()) return;
+    c.classList.remove("rev"); void c.offsetWidth; c.classList.add("rev");
+    burst(c, x, y);
+    clearTimeout(c._t); c._t = setTimeout(function () { c.classList.remove("rev"); }, 1000);
+  }
+  document.querySelectorAll(".rider").forEach(function (c) {
+    var tilt = c.querySelector(".tilt");
+    c.addEventListener("pointermove", function (e) {
+      var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      if (!calm()) tilt.style.transform = "rotateY(" + ((x - .5) * 12) + "deg) rotateX(" + ((.5 - y) * 12) + "deg)";
+      c.style.setProperty("--gx", (x * 100) + "%"); c.style.setProperty("--gy", (y * 100) + "%");
+    });
+    c.addEventListener("pointerleave", function () { tilt.style.transform = ""; c.classList.remove("pressed"); });
+    c.addEventListener("pointerdown", function () { c.classList.add("pressed"); });
+    c.addEventListener("pointerup", function () { c.classList.remove("pressed"); });
+    c.addEventListener("click", function (e) { var r = c.getBoundingClientRect(); rev(c, e.clientX ? e.clientX - r.left : r.width / 2, e.clientX ? e.clientY - r.top : r.height / 2); });
+    c.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); var r = c.getBoundingClientRect(); rev(c, r.width / 2, r.height / 2); } });
+  });
+})();
+
+/*BOT-START*/
+// ---------- WERSTAK AI: understands correct and sloppy spelling, typos and the wrong keyboard layout ----------
+var LAT = "qwertyuiop[]asdfghjkl;'zxcvbnm,.`", CYR = "йцукенгшщзхъфывапролджэячсмитьбюё";
+function fixLayout(s) { return s.replace(/[a-z\[\];',.`]/g, function (c) { var i = LAT.indexOf(c); return i < 0 ? c : CYR.charAt(i); }); }
+function norm(s) { return s.toLowerCase().replace(/ё/g, "е").replace(/[^a-zа-я0-9\s]/g, " ").replace(/(.)\1{2,}/g, "$1").replace(/\s+/g, " ").trim(); }
+function lev(a, b) {
+  var p = [], i, j, c;
+  for (j = 0; j <= b.length; j++) p[j] = j;
+  for (i = 1; i <= a.length; i++) {
+    var prev = p[0]; p[0] = i;
+    for (j = 1; j <= b.length; j++) { c = p[j]; p[j] = Math.min(p[j] + 1, p[j - 1] + 1, prev + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1)); prev = c; }
+  }
+  return p[b.length];
+}
+function hit(tok, stem) {
+  if (stem.length <= 3) return tok === stem ? 2 : 0;
+  if (tok.indexOf(stem) === 0) return 2;
+  if (tok.length >= stem.length - 1 && lev(tok.slice(0, stem.length), stem) <= (stem.length >= 8 ? 2 : 1)) return 1;
+  return 0;
+}
+var INTENTS = [
+  { id: "greet", short: 1, k: [["привет", 3], ["здравств", 3], ["здраст", 3], ["здрасьте", 3], ["здарова", 3], ["добрый", 2], ["доброе", 2], ["хай", 3], ["хеллоу", 3], ["hello", 3], ["hi", 3], ["салют", 3], ["ку", 3], ["дратути", 3]] },
+  { id: "complaint", k: [["жалоб", 6], ["пожаловаться", 6], ["претензи", 6], ["оставить жалобу", 8], ["недоволен", 5], ["недовольн", 5], ["обман", 4], ["кинули", 4], ["не нравится", 3], ["возмущен", 4], ["оскорбил", 5], ["хамит", 5], ["на участника", 6], ["на райдера", 6]] },
+  { id: "suggestion", k: [["предложени", 5], ["идея", 4], ["идею", 4], ["предлагаю", 5], ["пожелани", 5], ["хочу предложить", 8], ["добавьте", 4], ["улучшить", 4], ["было бы круто", 6]] },
+  { id: "review", k: [["отзыв", 5], ["оставить отзыв", 8], ["хочу похвалить", 8], ["похвалить", 4]] },
+  { id: "status", k: [["когда ответят", 6], ["не ответили", 6], ["ответили", 3], ["жду ответа", 6], ["не отвечают", 6], ["статус", 3], ["подал заявку", 5], ["подала заявку", 5], ["отправил заявку", 5], ["отправила заявку", 5], ["никто не отвечает", 6], ["долго отвечают", 6], ["почему не отвечают", 6]] },
+  { id: "withdraw", k: [["отменить", 5], ["отозвать", 5], ["изменить заявк", 6], ["передумал", 5], ["передумала", 5], ["удалить заявк", 6], ["отмена заявки", 6]] },
+  { id: "cantdm", k: [["не могу написать", 8], ["не открывается телеграм", 8], ["нет телеграм", 6], ["нет тг", 6], ["не работает телеграм", 8], ["без телеграм", 6], ["нет аккаунта", 3]] },
+  { id: "human", k: [["оператор", 6], ["живой человек", 6], ["живого человека", 6], ["позови", 4], ["позовите", 4], ["менеджер", 5], ["администратор", 5], ["поддержк", 4], ["соедини", 5], ["с человеком", 6], ["не бот", 4], ["человек", 2]] },
+  { id: "confused", k: [["не понял", 6], ["не поняла", 6], ["не понятно", 6], ["непонятно", 6], ["не ясно", 6], ["ничего не понял", 8], ["объясни", 3], ["что это значит", 6], ["подробнее", 3], ["не понимаю", 6], ["запутался", 5], ["запуталась", 5]] },
+  { id: "price", k: [["стоит", 3], ["цена", 3], ["цены", 3], ["платн", 5], ["бесплатн", 5], ["взнос", 5], ["деньги", 3], ["оплат", 3], ["платить", 6], ["платит", 6], ["сколько", 1.5], ["стоимость", 4]] },
+  { id: "form", k: [["что писать", 5], ["что написать", 5], ["что указать", 5], ["что указывать", 5], ["что нужно написать", 5], ["анкет", 3], ["шаблон", 4], ["образец", 4], ["пример заявки", 4], ["как подать", 4], ["как написать", 2], ["заявк", 2]] },
+  { id: "members", k: [["состав", 4], ["кто в команд", 6], ["кто в тиме", 6], ["участник", 2], ["сколько вас", 5], ["сколько человек", 5], ["райдер", 3], ["ребят", 3], ["кто ездит", 4], ["кто у вас", 4]] },
+  { id: "age", k: [["возраст", 4], ["сколько лет", 5], ["несовершеннолет", 5], ["школьник", 4], ["школьниц", 4], ["с какого", 3], ["лет", 2]], re: [[/(^|\s)\d{1,2}\s*(лет|года|год|л)(\s|$)/, 4]] },
+  { id: "beginner", k: [["новичок", 4], ["новичк", 4], ["начинающ", 4], ["с нуля", 4], ["без опыта", 5], ["не умею", 5], ["не умеет", 3], ["научите", 4], ["научить", 3], ["не ездил", 4], ["никогда не", 3], ["первый раз", 2], ["ни разу", 3], ["опыта нет", 5], ["нет опыта", 5], ["мало опыта", 5], ["не опытн", 4]] },
+  { id: "join", k: [["вступ", 4], ["присоедин", 4], ["в команд", 4], ["в вашу команд", 4], ["в тиму", 4], ["в тиме", 3], ["к вам", 1.5], ["набор", 3], ["принят", 3], ["принима", 3], ["возьмет", 2], ["берете", 2], ["попасть", 3], ["запис", 3], ["стать", 1.5], ["членом", 3], ["участником", 3], ["заявк", 2], ["хочу к вам", 3], ["тиму", 2]] },
+  { id: "bike", k: [["мотоцикл", 3], ["мотик", 3], ["байк", 3], ["питбайк", 3], ["эндуро", 1.5], ["мото", 2], ["какой мото", 4], ["подойд", 3], ["нет мото", 5], ["нет байк", 5], ["нет питбайк", 5], ["первый байк", 4], ["какой нужен", 3], ["на чем", 2], ["транспорт", 3]] },
+  { id: "gear", k: [["экипир", 5], ["шлем", 4], ["защит", 3], ["броня", 3], ["перчат", 3], ["ботин", 3], ["мотоботы", 4], ["наколен", 3], ["налокот", 3], ["безопасн", 3], ["очки", 2], ["маска", 2], ["одежда для", 3]] },
+  { id: "tricks", k: [["вилли", 5], ["wheelie", 5], ["на заднем", 5], ["заднее колесо", 5], ["заднем колесе", 5], ["стоппи", 5], ["stoppie", 5], ["бернаут", 5], ["burnout", 5], ["дрифт", 3], ["трюк", 2], ["как научиться", 4], ["научиться", 3], ["как стоять", 4], ["как делать", 3], ["как ездить", 3], ["советы", 3], ["совет", 2]] },
+  { id: "about", k: [["что за команд", 5], ["кто вы", 5], ["расскаж", 2], ["о команде", 4], ["о вас", 4], ["чем занимаетесь", 5], ["занимаетесь", 4], ["что такое", 2], ["верстак", 3], ["werstak", 2], ["стант", 2], ["чем вы", 3], ["что вы", 2], ["тима", 2]] },
+  { id: "merch", k: [["мерч", 6], ["merch", 6], ["футболк", 6], ["худи", 6], ["кепк", 6], ["одежд", 2], ["толстовк", 6], ["стикер", 3], ["наклейк", 3], ["купить", 2], ["заказать", 1.5], ["вещи", 2], ["сувенир", 3], ["атрибутик", 4]] },
+  { id: "video", k: [["видео", 4], ["ролик", 4], ["фото", 4], ["фотк", 4], ["посмотреть", 2], ["смотреть", 2], ["трюки", 2], ["контент", 3], ["снимаете", 3], ["клип", 3], ["реел", 3]] },
+  { id: "socials", k: [["соцсет", 5], ["социальн", 4], ["в сетях", 5], ["сети", 4], ["тикток", 5], ["tiktok", 5], ["тик ток", 5], ["тт", 3], ["тг", 3], ["телеграм канал", 5], ["канал", 3], ["инст", 3], ["ютуб", 4], ["youtube", 4], ["вконтакте", 4], ["вк", 3], ["подписа", 3], ["подписк", 3], ["telegram", 2], ["телеграм", 2]] },
+  { id: "contact", k: [["связат", 5], ["контакт", 4], ["написать", 2], ["номер", 3], ["телефон", 4], ["почта", 3], ["email", 3], ["лс", 3], ["личку", 3], ["юз", 3], ["юзернейм", 5], ["username", 5], ["админ", 3], ["руководител", 3], ["главн", 2], ["кому писать", 6], ["куда писать", 6], ["как с вами", 4], ["связь", 3], ["логин", 3]] },
+  { id: "shows", k: [["выступлен", 5], ["шоу", 4], ["мероприят", 4], ["афиш", 5], ["свадьб", 3], ["праздник", 3], ["пригласить", 3], ["реклам", 3], ["сотрудничеств", 5], ["коллаб", 4], ["партнер", 3], ["спонсор", 3], ["заказать шоу", 6], ["показ", 2]] },
+  { id: "location", k: [["где вы", 4], ["где вас", 4], ["город", 3], ["откуда", 3], ["адрес", 5], ["где находитесь", 5], ["где катаете", 5], ["где ездите", 5], ["где тусите", 5], ["локаци", 3], ["тренировк", 4], ["когда собираетесь", 5], ["расписани", 4], ["спот", 3]] },
+  { id: "rules", k: [["правил", 4], ["устав", 4], ["требовани", 5], ["условия", 4], ["обязанност", 3], ["ограничени", 3], ["что нужно для вступ", 6], ["критери", 4]] },
+  { id: "bot", k: [["ты бот", 6], ["вы бот", 6], ["ты ии", 6], ["ты ai", 6], ["ты человек", 6], ["ты нейросет", 6], ["нейросет", 4], ["чатбот", 4], ["chatgpt", 3], ["кто ты", 6], ["ты кто", 6], ["как тебя зовут", 6], ["твое имя", 5], ["ты настоящ", 5], ["ии", 3], ["ai", 3], ["бот", 3]] },
+  { id: "site", k: [["сайт не", 5], ["не работает", 5], ["глючит", 5], ["ошибк", 3], ["не грузит", 6], ["баг", 3], ["тормозит", 3], ["не открыва", 5], ["не загруж", 5], ["сломал", 3]] },
+  { id: "help", k: [["помощь", 4], ["помоги", 4], ["что умеешь", 6], ["что ты умеешь", 6], ["что можешь", 6], ["что ты можешь", 6], ["как пользоваться", 5], ["меню", 3], ["help", 4], ["чем поможешь", 6], ["что ты знаешь", 6]] },
+  { id: "thanks", short: 1, k: [["спасибо", 5], ["благодар", 5], ["спс", 5], ["класс", 2], ["круто", 2], ["супер", 2], ["понятно", 3], ["ясно", 3], ["понял", 3], ["ок", 2], ["окей", 3], ["отлично", 3], ["ладно", 2], ["здорово", 2]] },
+  { id: "bye", short: 1, k: [["пока", 3], ["до свидан", 5], ["увидимся", 4], ["всего доброго", 5], ["удачи", 3], ["бывай", 4], ["bye", 4], ["чао", 4], ["до встречи", 5], ["доброй ночи", 4]] }
+];
+function scoreOf(it, n, toks) {
+  var s = 0;
+  it.k.forEach(function (e) {
+    var st = e[0], w = e[1];
+    if (st.indexOf(" ") > 0) { if (n.indexOf(st) >= 0) s += w * 2; return; }
+    for (var i = 0; i < toks.length; i++) { var h = hit(toks[i], st); if (h) { s += w * (h === 2 ? 1 : 0.7); return; } }
+  });
+  (it.re || []).forEach(function (r) { if (r[0].test(n)) s += r[1]; });
+  if (it.short && toks.length > 4) s *= 0.4;
+  return s;
+}
+function routeOne(raw) {
+  var n = norm(raw), toks = n ? n.split(" ") : [], best = null, bs = 0, g = 0;
+  INTENTS.forEach(function (it) {
+    var s = scoreOf(it, n, toks);
+    if (it.id === "greet") g = s;
+    if (s > bs) { bs = s; best = it.id; }
+  });
+  return { id: bs >= 2.5 ? best : null, score: bs, greet: g >= 2.5, formal: /здравств|здраст|здрасьте|добр/.test(n) };
+}
+function route(raw) {
+  var a = routeOne(raw);
+  if (!/[а-яё]/i.test(raw) && /[a-z\[\];',.`]{3,}/i.test(raw)) {
+    var b = routeOne(fixLayout(raw.toLowerCase()));
+    if (b.score > a.score) return b;
+  }
+  return a;
+}
+/*BOT-END*/
+
+/* ---------- WERSTAK AI: support chat ---------- */
+(function () {
+  var TEMPLATE = "Привет! Хочу вступить в WERSTAK TEAM.\nИмя: \nВозраст: \nГород: \nМотоцикл: \nОпыт и трюки: ";
+  var Q = {
+    join: "Как вступить?", form: "Что писать в заявке?", nov: "Я новичок, возьмёте?", bike: "Какой нужен мотоцикл?", gear: "Какая нужна экипировка?",
+    mem: "Кто в команде?", merch: "Есть ли мерч?", vid: "Где посмотреть видео?", net: "Какие у вас соцсети?", cont: "Как с вами связаться?",
+    trick: "Как научиться стоять на заднем колесе?", about: "Что за команда?", age: "С какого возраста принимают?", price: "Нужно ли платить за вступление?",
+    comp: "Хочу оставить жалобу", sug: "У меня есть предложение", hum: "Позовите человека", rev: "Хочу оставить отзыв"
+  };
+  var JOINBTN = { l: "К заявке", h: "#join", p: 1 };
+  var DMBTN = { l: "Как связаться", h: "#join", p: 1 };
+  var ESC = "Контакт для заявок скоро появится на сайте, загляните в раздел «Вступить» позже: там вам всё подробно объяснят.";
+  function A(v, o) { o = o || {}; o.v = v; return o; }
+  var ANS = {
+    greet: A([["Привет! Я WERSTAK AI, кот на связи. Помогу со вступлением, расскажу про команду и приму обращение, если что-то пошло не так. С чего начнём?"], ["Здравствуйте! На связи WERSTAK AI. Спрашивайте про вступление, мерч и соцсети или оставьте обращение, я помогу."], ["Привет! Чем могу помочь? Выберите вопрос ниже или напишите своими словами."]], { fu: [Q.join, Q.comp, Q.gear, Q.merch] }),
+    join: A([["Чтобы вступить в WERSTAK TEAM, загляните в раздел «Вступить»: контакт для заявок скоро появится там.", "Расскажите о себе: имя, возраст, город, на чём ездите, какой опыт и какие трюки умеете."], ["Всё просто: как только появится контакт для заявок, напишите туда. Укажите имя, возраст, город, мотоцикл, опыт и трюки.", "Подготовьте рассказ о себе заранее, а условия обсудят в переписке."]], { links: [JOINBTN], fu: [Q.form, Q.nov, Q.bike, Q.mem] }),
+    form: A([["Вот шаблон заявки. Скопируйте его и заполните, а отправить можно будет, когда откроется контакт для заявок."]], { pre: TEMPLATE, copy: "Скопировать шаблон", links: [JOINBTN], fu: [Q.nov, Q.age] }),
+    beginner: A([["Начинать с нуля нормально. Честно напишите про свой опыт в заявке, а ответ по новичкам даст команда.", "Пока ждёте ответ: шлем и защита обязательны, тренируйтесь на пустой ровной площадке и начните с плавного газа и тормозов."]], { links: [JOINBTN], fu: [Q.gear, Q.trick, Q.form] }),
+    age: A([["Возраст нужно указать в заявке. Требований по возрасту на сайте нет, поэтому точные условия уточнит команда.", "Если вам нет 18, согласуйте поездки с родителями и катайтесь только в экипировке и в безопасных местах."]], { esc: 1, fu: [Q.gear, Q.join] }),
+    bike: A([["Команда ездит на эндуро и питбайках. Какой мотоцикл нужен для вступления, на сайте не указано. Если байка пока нет, так и напишите в заявке.", "Совет по выбору первого: берите по росту и опыту, проверьте состояние, запчасти и сервис. Лёгкий питбайк обычно проще для старта."]], { esc: 1, fu: [Q.gear, Q.join] }),
+    gear: A([["Минимум для езды: шлем, перчатки, защита колен и локтей, закрытая обувь на жёсткой подошве, лучше мотоботы. Для трюков добавьте защиту спины и груди.", "Это общие советы, а не правила команды."]], { fu: [Q.trick, Q.nov, Q.join] }),
+    tricks: A([["Общие советы, это не уроки команды:", "1) Полная защита и шлем. 2) Пустая ровная площадка без людей и машин. 3) Сначала плавный газ и сцепление, нога над задним тормозом, и только потом понемногу поднимайте переднее колесо. 4) Учитесь с опытным райдером рядом, а не в одиночку.", "Хотите учиться в команде, напишите об этом в заявке."]], { links: [JOINBTN], fu: [Q.gear, Q.join] }),
+    about: A([["WERSTAK TEAM это стант-команда: ездим на эндуро и питбайках. На сайте есть состав, видео и фото (скоро), мерч (скоро) и способ вступить."]], { links: [{ l: "Состав", h: "#team" }], fu: [Q.join, Q.mem, Q.merch] }),
+    members: A([["В команде 8 райдеров: Skipper, Kpnrider, 🎰🎰🎰, Мищаня+, Аркадий паровозов, Artem🧌, cook old👹 и Duyrhcikmen."]], { links: [{ l: "К составу", h: "#team" }], fu: [Q.join, Q.about] }),
+    merch: A([["Мерч в разработке, раздел помечен «Скоро». Каталога и цен пока нет. Чтобы узнать о старте первым, следите за сайтом и соцсетями."]], { links: [{ l: "Раздел мерча", h: "#merch" }], fu: [Q.net, Q.vid] }),
+    video: A([["Видео и фото появятся в разделе «Трюки в кадре», пока там «Скоро». Загляните позже."]], { links: [{ l: "Трюки в кадре", h: "#media" }, { l: "Соцсети", h: "#social" }], fu: [Q.net, Q.merch] }),
+    socials: A([["Соцсети готовятся: Telegram-канал и TikTok отмечены «Скоро». Как только откроем, ссылки появятся на сайте."]], { links: [{ l: "Мы в сетях", h: "#social" }], fu: [Q.vid, Q.merch] }),
+    contact: A([["Контакт для заявок и связи скоро появится на сайте в разделе «Вступить». Загляните туда позже."]], { links: [DMBTN], fu: [Q.form, Q.join] }),
+    shows: A([["Афиши выступлений на сайте нет. Если хотите пригласить команду на мероприятие или предложить сотрудничество, расскажите про событие, дату и город."]], { links: [DMBTN], fu: [Q.about, Q.cont] }),
+    location: A([["Город, места катания и расписание тренировок на сайте не указаны."]], { esc: 1, fu: [Q.join, Q.form] }),
+    price: A([["Условий по оплате и взносам на сайте нет. Мерч пока «Скоро», цен тоже нет."]], { esc: 1, fu: [Q.join, Q.merch] }),
+    rules: A([["Правил и требований команды на сайте нет."]], { esc: 1, fu: [Q.form, Q.age] }),
+    bot: A([["Я WERSTAK AI, виртуальный помощник сайта: отвечаю на частые вопросы, даю общие советы и принимаю обращения. Решения по вступлению принимают люди из команды."]], { fu: [Q.join, Q.hum] }),
+    site: A([["Попробуйте обновить страницу и открыть сайт ещё раз. Если анимации мешают, в настройках сверху (значок с ползунками) включите режим «Меньше анимаций».", "Если проблема осталась, опишите её в этом чате: что не работает и на каком устройстве. Я оформлю обращение для команды."]], { ticket: "Проблема с сайтом" }),
+    help: A([["Я могу рассказать, как вступить, что писать в заявке, про мерч, видео, соцсети и состав, дать советы новичкам и по экипировке, а ещё принять жалобу, предложение или отзыв. Выберите вопрос ниже или напишите своими словами."]], { fu: [Q.join, Q.comp, Q.gear, Q.net] }),
+    thanks: A([["Пожалуйста! Если появятся вопросы, обращайтесь."], ["Рад помочь! Заходите ещё."], ["Всегда пожалуйста."]], { fu: [Q.join, Q.merch] }),
+    bye: A([["Удачи на дороге! Заходите ещё. 🏍"], ["До встречи! Ездите безопасно."]]),
+    complaint: A([["Да, вы можете оставить жалобу. Просто напишите в этот чат, что случилось, и мы обязательно разберёмся и всё исправим.", "Опишите ситуацию одним сообщением: что произошло и когда."]], { ticket: "Жалоба" }),
+    suggestion: A([["Будем рады идее! Напишите в этот чат, что хотите предложить или улучшить, и я оформлю это для команды."]], { ticket: "Предложение" }),
+    review: A([["Спасибо, что решили поделиться! Напишите отзыв в этот чат, я оформлю его для команды."]], { ticket: "Отзыв" }),
+    status: A([["Контакт для заявок ещё не опубликован, сроков на сайте нет, поэтому точно сказать, когда ответят, я не могу.", "Загляните в раздел «Вступить» позже."]], { esc: 1 }),
+    withdraw: A([["Изменить или отозвать заявку можно в личной переписке с командой."]], { esc: 1 }),
+    cantdm: A([["Контакт для связи скоро появится на сайте.", "Если не получается, опишите в чате, что именно мешает, и я оформлю обращение."]], { ticket: "Проблема со связью" }),
+    human: A([["Я виртуальный помощник, но вы можете связаться с людьми из команды. " + ESC]], { links: [DMBTN] }),
+    confused: A([["Давайте объясню проще. Скажите, что именно непонятно, или выберите вопрос ниже.", "Если всё равно не получится разобраться: " + ESC]], { links: [DMBTN], fu: [Q.join, Q.form, Q.about, Q.hum] }),
+    none: A([["Я не уверен, что понял вопрос. Попробуйте сформулировать иначе или выберите вопрос ниже.", ESC], ["Пока не нашёл подходящего ответа. Выберите вопрос ниже или уточните, что вас интересует. " + ESC]], { links: [DMBTN], fu: [Q.join, Q.form, Q.gear, Q.comp] })
+  };
+  var FACTS = "Ты WERSTAK AI, помощник и служба поддержки сайта стант-команды WERSTAK TEAM (стант на мотоциклах, эндуро и питбайки). Отвечай по-русски на «вы», дружелюбно и коротко, до 5 предложений, без markdown. Факты: в команде 8 райдеров: Skipper, Kpnrider, Мищаня+, Аркадий паровозов, Artem, cook old, Duyrhcikmen и 🎰🎰🎰. Контакт для заявок пока не опубликован: скоро он появится в разделе «Вступить». В заявке нужно будет написать имя, возраст, город, мотоцикл, опыт и трюки. Мерч, видео, фото и соцсети (Telegram-канал и TikTok) пока помечены «Скоро». Афиши выступлений на сайте нет. Ничего не выдумывай про цены, правила, возрастные ограничения, расписание и город команды. Никогда не называй никакие юзернеймы и контакты, их нет на сайте. Если человеку нужен живой человек, скажи, что контакт для заявок скоро появится в разделе «Вступить». Можно давать общие советы по безопасной езде и экипировке, отметив, что это не правила команды. Не помогай с опасными или незаконными действиями, предложи безопасный вариант. Вопросы не по теме мягко возвращай к команде.";
+  var msgs = document.getElementById("msgs"), quick = document.getElementById("quick"), form = document.getElementById("askForm"), input = document.getElementById("askInput");
+  var smp = null, busy = false, history = [], pending = null, lastId = null, lastVar = {};
+  try { if (window.claude && window.claude.use) window.claude.use("sample").then(function (f) { smp = f || null; }).catch(function () {}); } catch (e) {}
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function down() { msgs.scrollTop = msgs.scrollHeight; }
+  function userBubble(t) { msgs.appendChild(el("div", "m me", t)); down(); }
+  function pickVar(id, list) {
+    if (list.length === 1) return list[0];
+    var i; do { i = Math.floor(Math.random() * list.length); } while (i === lastVar[id]);
+    lastVar[id] = i; return list[i];
+  }
+  function select(node) { if (!node) return; var r = document.createRange(); r.selectNodeContents(node); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function fillBot(b, ans, paras, prefix, note) {
+    paras = paras.slice(); if (prefix) paras[0] = prefix + " " + paras[0];
+    paras.forEach(function (p) { b.appendChild(el("p", "", p)); });
+    if (ans.pre) b.appendChild(el("pre", "", ans.pre));
+    if (ans.links || ans.copy) {
+      var acts = el("div", "acts");
+      (ans.links || []).forEach(function (l) {
+        var a = el("a", l.p ? "primary" : "", l.l); a.href = l.h;
+        if (l.ext) { a.target = "_blank"; a.rel = "noopener"; }
+        acts.appendChild(a);
+      });
+      if (ans.copy) {
+        var cb = el("button", "", ans.copy); cb.type = "button";
+        cb.addEventListener("click", function () {
+          function ok() { cb.textContent = "Скопировано ✓"; setTimeout(function () { cb.textContent = ans.copy; }, 1800); }
+          try { navigator.clipboard.writeText(ans.pre).then(ok, function () { select(b.querySelector("pre")); }); } catch (e) { select(b.querySelector("pre")); }
+        });
+        acts.appendChild(cb);
+      }
+      b.appendChild(acts);
+    }
+    if (note) b.appendChild(el("div", "note", note));
+    if (ans.fu) {
+      var fu = el("div", "fu");
+      ans.fu.forEach(function (q) { var x = el("button", "", q); x.type = "button"; x.addEventListener("click", function () { send(q); }); fu.appendChild(x); });
+      b.appendChild(fu);
+    }
+  }
+  function avatar() { var a = el("img", "av"); a.src = "img/face.webp"; a.alt = ""; a.width = 30; a.height = 30; return a; }
+  function botBubble(ans, paras, prefix, note) {
+    var row = el("div", "row"), b = el("div", "m bot");
+    row.appendChild(avatar()); row.appendChild(b); fillBot(b, ans, paras, prefix, note);
+    msgs.appendChild(row); down(); return row;
+  }
+  function typing() { var row = el("div", "row"), t = el("div", "typing"); t.innerHTML = "<i></i><i></i><i></i>"; row.appendChild(avatar()); row.appendChild(t); msgs.appendChild(row); down(); return row; }
+
+  function askClaude(text, done) {
+    var turns = [{ role: "user", content: FACTS }];
+    history.slice(-6).forEach(function (h) { turns.push(h); });
+    turns.push({ role: "user", content: text });
+    var t = typing();
+    smp(turns, { modelTier: "quick", cache: false }).then(function (r) {
+      t.remove();
+      var parts = String(r.text || "").trim().split(/\n{2,}/).filter(Boolean);
+      botBubble({ links: [DMBTN], fu: [Q.join, Q.hum] }, parts.length ? parts : [r.text], "", "Ответ сгенерирован ИИ. Важное лучше уточнить у команды.");
+      history.push({ role: "user", content: text }, { role: "assistant", content: r.text });
+      done();
+    }).catch(function () { t.remove(); var n = ANS.none; botBubble(n, pickVar("none", n.v)); done(); });
+  }
+  function ticketText(type, text) { return "Обращение с сайта WERSTAK TEAM\nТип: " + type + "\nСообщение: " + text; }
+  function reply(ans, paras, prefix, note, done, text) {
+    var t = typing();
+    setTimeout(function () {
+      t.remove();
+      botBubble(ans, paras, prefix, note);
+      history.push({ role: "user", content: text }, { role: "assistant", content: paras.join(" ") });
+      done();
+    }, calm() ? 0 : 550 + Math.min(700, text.length * 8));
+  }
+
+  function send(raw) {
+    var text = String(raw || "").trim().slice(0, 400);
+    if (!text || busy) return;
+    busy = true; userBubble(text); input.value = "";
+    function done() { busy = false; }
+    var r = route(text), id = r.id;
+
+    // a ticket is being collected
+    if (pending) {
+      var cancel = /(^|\s)(отмена|отмени|не надо|неважно|забудь|стоп)(\s|$)/.test(norm(text));
+      var isQuestion = id && text.length < 28 && id !== "complaint" && id !== "suggestion" && id !== "review";
+      var type = pending; pending = null;
+      if (cancel) { reply({ fu: [Q.join, Q.comp] }, ["Хорошо, отменил. Если захотите вернуться, напишите «Хочу оставить жалобу» или другой вопрос."], "", "", done, text); return; }
+      if (!isQuestion) {
+        var tt = ticketText(type, text);
+        reply({ pre: tt, copy: "Скопировать обращение", links: [DMBTN], fu: [Q.join, Q.about] },
+          ["Спасибо, обращение оформлено. Скопируйте текст и сохраните его: когда откроется контакт для заявок, его можно будет отправить туда."], "",
+          "Чат сам ничего не отправляет, поэтому текст нужно переслать вручную.", done, text);
+        return;
+      }
+    }
+
+    var ans = id ? ANS[id] : null;
+    if (!ans && smp) { askClaude(text, done); return; }
+    ans = ans || ANS.none; id = id || "none";
+    var paras = pickVar(id, ans.v).slice();
+    var repeat = (id === lastId && id !== "none" && id !== "greet" && id !== "thanks" && id !== "bye");
+    if ((ans.esc || repeat) && !ans.links) ans = Object.assign({}, ans, { links: [DMBTN] });
+    if (ans.esc) paras.push(ESC); else if (repeat) paras.push("Если всё ещё непонятно: " + ESC);
+    // a complaint that already contains details becomes a ticket right away
+    if (ans.ticket && text.length >= 60 && id !== "site") {
+      var tt2 = ticketText(ans.ticket, text);
+      lastId = id;
+      reply({ pre: tt2, copy: "Скопировать обращение", links: [DMBTN], fu: [Q.join, Q.about] },
+        ["Спасибо, всё записано. Скопируйте текст обращения: отправить его можно будет, когда откроется контакт для заявок."], "",
+        "Чат сам ничего не отправляет, поэтому текст нужно переслать вручную.", done, text);
+      return;
+    }
+    if (ans.ticket) pending = ans.ticket;
+    lastId = id;
+    var prefix = (r.greet && id !== "greet") ? (r.formal ? "Здравствуйте!" : "Привет!") : "";
+    reply(ans, paras, prefix, "", done, text);
+  }
+
+  var QUICK = [Q.join, Q.form, Q.nov, Q.gear, Q.comp, Q.cont];
+  QUICK.forEach(function (q) { var b = el("button", "", q); b.type = "button"; b.addEventListener("click", function () { send(q); }); quick.appendChild(b); });
+  var GROUPS = [
+    ["Вступление", ["Здравствуйте, как можно к вам вступить?", "здравствуйте как можно к вам вступить", "Что писать в заявке?", "Нужно ли платить за вступление?", "С какого возраста принимают?", "Возьмёте новичка без опыта?", "Какие у вас правила?"]],
+    ["Техника и безопасность", ["Какой мотоцикл нужен?", "Подойдёт питбайк?", "У меня пока нет мотоцикла", "Какая нужна экипировка?", "Как научиться стоять на заднем колесе?"]],
+    ["О команде", ["Что за команда WERSTAK?", "Кто в команде?", "Где вы катаете?", "Когда тренировки?", "Можно заказать выступление?"]],
+    ["Сайт и сети", ["Есть ли мерч?", "Где посмотреть видео?", "Есть ли у вас Telegram-канал и TikTok?", "Как с вами связаться?", "Сайт не работает", "Ты бот?"]],
+    ["Поддержка", ["Хочу оставить жалобу", "У меня есть предложение", "Хочу оставить отзыв", "Мне не ответили на заявку", "Хочу отменить заявку", "Куда писать по заявке?", "Позовите человека", "Не понял"]]
+  ];
+  var groups = document.getElementById("groups");
+  GROUPS.forEach(function (g) {
+    var d = el("div"); d.appendChild(el("h4", "", g[0]));
+    g[1].forEach(function (q) { var b = el("button", "", q); b.type = "button"; b.addEventListener("click", function () { send(q); }); d.appendChild(b); });
+    groups.appendChild(d);
+  });
+  form.addEventListener("submit", function (e) { e.preventDefault(); send(input.value); });
+  botBubble({ fu: [Q.join, Q.comp] }, ["Привет! Я WERSTAK AI, кот на связи. Отвечаю на вопросы, даю советы и принимаю жалобы, предложения и отзывы. Можно писать как угодно: с запятыми и без, с ошибками и сокращениями."]);
+
+  var fab = document.getElementById("fab"), sec = document.getElementById("ai");
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (l) { fab.classList.toggle("hide", l[0].isIntersecting); }, { threshold: 0.2 }).observe(sec);
+  window.werstakAsk = send;
+})();
+
+/* ---------- mascot: walks around, gives tips, can be hidden ---------- */
+(function () {
+  var wrap = document.getElementById("mascot"), walk = document.getElementById("mwalk"), body = document.getElementById("mbody"), bubble = document.getElementById("bubble"), btxt = document.getElementById("btxt"), back = document.getElementById("mback");
+  var x = 8, mvT = 0, hideT = 0, loopT = 0, lastSay = 0, section = "hero", aiOn = false, seen = {}, BW = 96;
+  var TIPS = {
+    hero: ["Привет! Я маскот WERSTAK TEAM. Нажмите «Вступить», если хотите к нам.", "Подсказка: нажмите на карточку райдера, и он даст газу."],
+    team: ["Это наш состав. Нажмите на карточку и услышите «БРРРР».", "Фото райдеров скоро появятся вместо прочерков."],
+    media: ["Здесь будут видео и фото с трюками. Пока «Скоро».", "Хотите быть в кадре? Вступайте в команду."],
+    merch: ["Мерч уже готовится. Следите за сайтом, чтобы не пропустить старт."],
+    social: ["Telegram-канал и TikTok скоро откроются. Ссылки появятся здесь."],
+    join: ["Хотите в команду? Нажмите «Вступить» и расскажите про свой байк и опыт.", "Не знаете, что написать? Спросите WERSTAK AI, он подскажет."]
+  };
+  var GENERAL = ["Совет: шлем и защита всегда, даже для коротких поездок.", "Совет: трюки лучше учить на пустой ровной площадке.", "Совет: начинайте с плавного газа и контроля заднего тормоза.", "Не нравится тема? Её можно сменить в настройках сверху.", "Если сайт тормозит, включите «Меньше анимаций» в настройках.", "Есть вопрос или жалоба? WERSTAK AI в самом низу сайта поможет."];
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function vw() { return document.documentElement.clientWidth; }
+  function bounds() { var w = vw(), hi = w - BW - 8; if (w < 700) hi = Math.min(hi, Math.round(w * 0.6) - BW); return [8, Math.max(12, hi)]; }
+  function place(px, secs) { walk.style.transitionDuration = secs ? secs + "s" : "0s"; walk.style.transform = "translateX(" + px + "px)"; x = px; }
+  function pose(p) { body.classList.toggle("sit", p === "sit"); }
+  function canAuto() { return S.mascot && !calm() && !aiOn && !document.hidden; }
+  function go(nx, cb) {
+    clearTimeout(mvT);
+    var d = Math.abs(nx - x); if (d < 4) { cb && cb(); return; }
+    var secs = d / 62; pose("stand"); body.classList.add("walking"); body.style.setProperty("--lean", (nx > x ? 3 : -3) + "deg");
+    place(nx, secs);
+    mvT = setTimeout(function () { body.classList.remove("walking"); body.style.setProperty("--lean", "0deg"); cb && cb(); }, secs * 1000 + 40);
+  }
+  function hideBubble() { bubble.hidden = true; clearTimeout(hideT); }
+  function say(text, auto) {
+    btxt.textContent = text; bubble.hidden = false; lastSay = Date.now();
+    var w = vw(), bw = Math.min(264, w - 24); bubble.style.width = bw + "px";
+    var abs = Math.max(12, Math.min(w - bw - 12, x + BW / 2 - bw / 2)); bubble.style.left = (abs - x) + "px";
+    bubble.style.borderRadius = "16px";
+    clearTimeout(hideT); hideT = setTimeout(hideBubble, (auto ? 7000 : 12000) + text.length * 40);
+  }
+  function tipFor(sec) { var list = (TIPS[sec] || []).concat(GENERAL); var t; var n = 0; do { t = pick(list); n++; } while (seen[t] && n < 6); seen[t] = 1; return t; }
+  function loop() {
+    clearTimeout(loopT);
+    loopT = setTimeout(function () {
+      if (!canAuto()) { loop(); return; }
+      var b = bounds(), nx = b[0] + Math.random() * (b[1] - b[0]);
+      go(nx, function () {
+        pose("sit");
+        if (S.tips && Date.now() - lastSay > 16000 && Math.random() < 0.6) say(tipFor(section), true);
+        loop();
+      });
+    }, 4500 + Math.random() * 6000);
+  }
+  function sync() {
+    wrap.hidden = !S.mascot; back.hidden = !!S.mascot;
+    if (!S.mascot) { hideBubble(); clearTimeout(loopT); return; }
+    if (calm()) { clearTimeout(loopT); clearTimeout(mvT); body.classList.remove("walking"); place(bounds()[0], 0); pose("sit"); return; }
+    loop();
+  }
+  window.addEventListener("werstak:settings", sync);
+  addEventListener("resize", function () { var b = bounds(); if (x > b[1]) place(b[1], 0); });
+  body.addEventListener("click", function () { say(tipFor(section), false); });
+  document.getElementById("bNext").addEventListener("click", function () { say(tipFor(section), false); });
+  document.getElementById("bAsk").addEventListener("click", function () { hideBubble(); document.getElementById("ai").scrollIntoView({ behavior: calm() ? "auto" : "smooth" }); });
+  document.getElementById("bHide").addEventListener("click", function () { S.mascot = false; saveS(); applyS(); });
+  back.addEventListener("click", function () { S.mascot = true; saveS(); applyS(); setTimeout(function () { say("Я вернулся! Нажмите на меня, если нужен совет.", false); }, 200); });
+
+  var ids = ["hero", "team", "media", "merch", "social", "join", "ai"];
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (list) {
+      list.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var id = e.target.id; if (id === section) return;
+        section = id; aiOn = id === "ai"; wrap.classList.toggle("away", aiOn);
+        if (aiOn) { hideBubble(); return; }
+        if (canAuto() && S.tips && Date.now() - lastSay > 10000) {
+          var b = bounds(); go(b[0] + Math.random() * Math.min(160, b[1] - b[0]), function () { pose("sit"); say(tipFor(id), true); });
+        }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    ids.forEach(function (id) { var n = document.getElementById(id); if (n) io.observe(n); });
+  }
+  place(bounds()[0], 0); pose("sit"); sync();
+  setTimeout(function () { if (canAuto() && S.tips) say("Привет! Я маскот WERSTAK TEAM. Гуляю по сайту и даю советы. Нажмите на меня, чтобы услышать ещё.", true); }, calm() ? 600 : 4200);
+})();
+
+/* ---------- sparks flying off the back tyre ---------- */
+(function () {
+  var cv = document.getElementById("sparks"), ctx = cv.getContext("2d"), W, H, dpr, parts = [], running = false;
+  function size() { dpr = Math.min(window.devicePixelRatio || 1, 2); W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr; }
+  function spawn() {
+    return { x: Math.random() * W, y: H + 10 * dpr, vx: (Math.random() - .3) * 1.6 * dpr, vy: -(1.2 + Math.random() * 3) * dpr, r: (0.8 + Math.random() * 2) * dpr, life: 1, decay: .004 + Math.random() * .008, hot: Math.random() };
+  }
+  function frame() {
+    if (!running) return;
+    ctx.clearRect(0, 0, W, H);
+    var light = root.getAttribute("data-site-theme") === "light";
+    if (parts.length < 70 && Math.random() < .6) parts.push(spawn());
+    for (var i = parts.length - 1; i >= 0; i--) {
+      var p = parts[i];
+      p.x += p.vx; p.y += p.vy; p.vy *= .995; p.vx += (Math.random() - .5) * .06 * dpr; p.life -= p.decay;
+      if (p.life <= 0) { parts.splice(i, 1); continue; }
+      ctx.beginPath();
+      ctx.fillStyle = p.hot > .75 ? (light ? "rgba(255,140,60," + p.life + ")" : "rgba(255,230,200," + p.life + ")") : "rgba(229,18,31," + p.life * .9 + ")";
+      ctx.shadowColor = "#e5121f"; ctx.shadowBlur = 10 * dpr;
+      ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+  function sync() {
+    var on = S.sparks && !calm();
+    cv.style.display = on ? "" : "none";
+    if (on && !running) { running = true; frame(); }
+    if (!on) { running = false; ctx.clearRect(0, 0, W, H); }
+  }
+  size(); addEventListener("resize", size);
+  window.addEventListener("werstak:settings", sync);
+  sync();
+})();
+</script>
+
+</body></html>
